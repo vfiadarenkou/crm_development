@@ -1,3 +1,14 @@
 # 🚀 FastAPI CRM System
 
 A modern, asynchronous, and lightweight Customer Relationship Management (CRM) system built for managing clients, users, and deals. Designed with a strong focus on high performance, clean architecture, and security.
+
+## 🛠 Tech Stack
+
+- **Backend Framework:** [FastAPI](https://fastapi.tiangolo.com/) (Asynchronous, blazing fast, auto-generated documentation)
+- **Database:** PostgreSQL
+- **ORM:** SQLAlchemy 2.0 (Using the asynchronous `asyncpg` driver)
+- **Database Migrations:** Alembic
+- **Data Validation:** Pydantic V2
+- **Authentication & Security:** JWT (JSON Web Tokens), OAuth2, Bcrypt hashing
+- **Testing:** Pytest, HTTPX, aiosqlite (isolated in-memory DB for tests)
+- **Package Manager:** [uv](https://github.com/astral-sh/uv)
