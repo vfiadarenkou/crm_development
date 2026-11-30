@@ -20,3 +20,4 @@ class RoleCheck:
 
 #roles shortcuts
 admin_permission = RoleCheck([UserRole.ADMIN])
+admin_manager_permission = RoleCheck([UserRole.ADMIN, UserRole.MANAGER])
