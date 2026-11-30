@@ -11,6 +11,7 @@ class Department(str, Enum):
     SALES = "sales"
     SUPPORT = "support"
     DEV = "dev"
+    NONE = "none"
 
 
 class DealStatus(str, Enum):
