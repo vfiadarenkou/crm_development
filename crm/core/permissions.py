@@ -6,4 +6,13 @@ from crm.core.security import get_current_user
 
 
 class RoleCheck:
-    ...
+    def __init__(self, role_matrix: list[UserRole]):
+        self.role_matrix = role_matrix
+
+    def __call__(self, current_user: User = Depends(get_current_user)) -> User: #to be called as function in Depends
+        if current_user.role not in self.role_matrix:
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="Access denied",
+            )
+        return current_user
