@@ -16,3 +16,7 @@ class RoleCheck:
                 detail="Access denied",
             )
         return current_user
+
+
+#roles shortcuts
+admin_permission = RoleCheck([UserRole.ADMIN])
