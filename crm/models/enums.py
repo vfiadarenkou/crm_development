@@ -2,19 +2,21 @@ from enum import Enum
 
 
 class UserRole(str, Enum):
-    ADMIN = "admin"
-    MANAGER = "manager"
-    USER = "user"
+    ADMIN = "Admin"
+    MANAGER = "Manager"
+    USER = "User"
 
 
 class Department(str, Enum):
-    SALES = "sales"
-    SUPPORT = "support"
-    DEV = "dev"
+    SALES = "Sales"
+    FINANCE = "Finance"
+    SUPPORT = "Support"
+    DEV = "Dev"
+    NONE = "None"
 
 
-class DealStatus(str, Enum):
-    DRAFT = "draft"
-    NEGOTIATIONS = "negotiations"
-    SIGNED = "signed"
-    CLOSED = "closed"
+class DealStage(str, Enum):
+    DRAFT = "Draft"
+    NEGOTIATIONS = "Negotiations"
+    SIGNED = "Signed"
+    CLOSED = "Closed"

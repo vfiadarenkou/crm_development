@@ -70,7 +70,7 @@ async def test_update_deal(auth_client, test_deal):
         "customer_id": test_deal.customer_id,
         "responsible_id": test_deal.responsible_id,
         "price": "250000",
-        "stage": "In Progress",
+        "stage": "Signed",
         "description": "Updated desc for deal",
     }
 

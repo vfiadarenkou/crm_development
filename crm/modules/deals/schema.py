@@ -1,4 +1,5 @@
 from pydantic import BaseModel
+from crm.models.enums import DealStage
 
 
 class DealBase(BaseModel):
@@ -6,7 +7,7 @@ class DealBase(BaseModel):
     customer_id: int #ENUM
     responsible_id: int #ENUM
     price: int
-    stage: str # ENUM
+    stage: DealStage
     description: str | None = None
 
 

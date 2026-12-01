@@ -1,11 +1,12 @@
 from pydantic import BaseModel, ConfigDict, EmailStr
+from crm.models.enums import UserRole, Department
 
 
 class UserBase(BaseModel):
     first_name: str
     last_name: str
-    role: str
-    department: str
+    role: UserRole
+    department: Department 
     email : EmailStr
 
 

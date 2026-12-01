@@ -3,7 +3,9 @@ import sys
 
 from dotenv import load_dotenv
 
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+sys.path.insert(0, BASE_DIR)
+load_dotenv(os.path.join(BASE_DIR, ".env"))
 
 import asyncio
 from logging.config import fileConfig
@@ -15,11 +17,14 @@ from sqlalchemy.ext.asyncio import async_engine_from_config
 from alembic import context
 from crm.core.database import Base
 
+from crm.modules.users.models import UserModel
+from crm.modules.deals.models import DealModel
+from crm.modules.customers.models import CustomerModel
+
 Base.registry.configure()
 
 target_metadata = Base.metadata
 
-load_dotenv()
 database_url = os.getenv("DATABASE_URL")
 
 config = context.config

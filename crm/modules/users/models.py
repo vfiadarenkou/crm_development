@@ -1,6 +1,7 @@
 from sqlalchemy.orm import Mapped, mapped_column
 
 from crm.core.database import Base
+from crm.models.enums import UserRole
 
 
 class UserModel(Base):
@@ -10,7 +11,7 @@ class UserModel(Base):
     id: Mapped[int] = mapped_column(primary_key=True, index=True)
     first_name: Mapped[str] = mapped_column(nullable=False)
     last_name: Mapped[str] = mapped_column(nullable=False)
-    role: Mapped[str] = mapped_column(nullable=False) # -> ENUM
+    role: Mapped[UserRole] = mapped_column(nullable=False) # -> ENUM
     department: Mapped[str] = mapped_column(nullable=False) # -> ENUM
     email: Mapped[str] = mapped_column(nullable=False, unique=True)
     hashed_password: Mapped[str] = mapped_column(nullable=False)
