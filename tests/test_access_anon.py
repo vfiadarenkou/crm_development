@@ -37,7 +37,7 @@ async def test_create_customer_anon(async_client: AsyncClient):
 
 @pytest.mark.asyncio
 async def test_read_customers_anon(async_client: AsyncClient, test_customer: dict):
-    response = await async_client.get(f"/customers")
+    response = await async_client.get("/customers")
     assert response.status_code == 401
 
 
@@ -70,7 +70,7 @@ async def test_create_deal_anon(async_client: AsyncClient):
 
 @pytest.mark.asyncio
 async def test_read_deals_anon(async_client: AsyncClient, test_deal):
-    response = await async_client.get(f"/deals")
+    response = await async_client.get("/deals")
     assert response.status_code == 401
 
 

@@ -5,7 +5,7 @@ from crm.core.database import get_db
 from crm.core.security import get_current_user
 from crm.modules.users import crud
 
-from .schema import UserCreate, UserUpdate, UserRead
+from .schema import UserCreate, UserRead, UserUpdate
 
 router = APIRouter(prefix='/users', tags=["Users"])
 
