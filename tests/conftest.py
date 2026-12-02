@@ -162,3 +162,4 @@ async def manager_client(test_manager_user: dict):
         token = response.json()["access_token"]
         client.headers.update({"Authorization": f"Bearer {token}"})
         yield client
+        
