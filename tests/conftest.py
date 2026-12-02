@@ -118,3 +118,19 @@ async def test_admin_user(async_client: AsyncClient):
     user = response.json()
     user["password"] = "12345qqQ!"
     return user
+
+
+@pytest.fixture
+async def test_manager_user(async_client: AsyncClient):
+    user_data = {
+        "first_name": "Test",
+        "last_name": "User",
+        "role": "Manager",
+        "department": "Finance",
+        "email": "manager_user@example.com",
+        "password": "12345qqQ!",
+    }
+    response = await async_client.post("/users/create", json=user_data)
+    user = response.json()
+    user["password"] = "12345qqQ!"
+    return user
