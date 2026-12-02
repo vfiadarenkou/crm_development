@@ -61,6 +61,12 @@ async def update_user(user_id: int, new_user_data: UserUpdate, db: AsyncSession 
 @router.delete('/{user_id}/delete', dependencies=[Depends(admin_manager_user_permission)])
 async def delete_user(user_id: int, db: AsyncSession = Depends(get_db), current_user: UserModel = Depends[admin_manager_user_permission]):
 
+    if current_user.id != user_id and current_user.role != UserRole.ADMIN:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="You can only delete your own account!",
+        )
+
     user = await crud.get_user(db=db, user_id=user_id)
 
     if user:
