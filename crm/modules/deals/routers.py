@@ -3,21 +3,21 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from crm.core.database import get_db
 from crm.core.security import get_current_user
-from crm.core.permissions import admin_manager_permission
+from crm.core.permissions import admin_manager_permission, admin_manager_user_permission
 from crm.modules.deals import crud
 
 from .schema import DealCreate, DealUpdate
 
-router = APIRouter(prefix='/deals', tags=["Deals"], dependencies=[Depends(admin_manager_permission)])
+router = APIRouter(prefix='/deals', tags=["Deals"])
 
 
-@router.post('/create')
+@router.post('/create', dependencies=[Depends(admin_manager_permission)])
 async def create_deal(new_deal_data: DealCreate, db: AsyncSession = Depends(get_db)):
     new_deal = await crud.create_deal(new_deal_data=new_deal_data, db=db)
     return new_deal
 
 
-@router.get('/{deal_id}')
+@router.get('/{deal_id}', dependencies=[Depends(admin_manager_user_permission)])
 async def get_deal(deal_id: int, db: AsyncSession = Depends(get_db)):
     deal = await crud.get_deal(db=db, deal_id=deal_id)
 
@@ -29,13 +29,13 @@ async def get_deal(deal_id: int, db: AsyncSession = Depends(get_db)):
         )
 
 
-@router.get('')
+@router.get('', dependencies=[Depends(admin_manager_user_permission)])
 async def get_deals(db: AsyncSession = Depends(get_db)):
     deals = await crud.get_deals(db=db)
     return deals
 
 
-@router.put('/{deal_id}/update')
+@router.put('/{deal_id}/update', dependencies=[Depends(admin_manager_permission)])
 async def update_deal(new_deal_data: DealUpdate, deal_id: int, db: AsyncSession = Depends(get_db)):
     deal = await crud.update_deal(new_deal_data=new_deal_data, deal_id=deal_id, db=db)
 
@@ -47,7 +47,7 @@ async def update_deal(new_deal_data: DealUpdate, deal_id: int, db: AsyncSession 
         )
 
 
-@router.delete('/{deal_id}/delete')
+@router.delete('/{deal_id}/delete', dependencies=[Depends(admin_manager_permission)])
 async def delete_deal(deal_id: int, db: AsyncSession = Depends(get_db)):
     deal = await crud.get_deal(deal_id=deal_id, db=db)
 
