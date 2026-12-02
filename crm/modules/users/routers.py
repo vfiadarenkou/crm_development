@@ -18,13 +18,13 @@ async def create_user(new_user_data: UserCreate, db: AsyncSession = Depends(get_
 
 
 @router.get('', response_model=list[UserRead], dependencies=[Depends(admin_manager_user_permission)])
-async def get_users(db: AsyncSession = Depends(get_db), current_user = Depends(get_current_user)):
+async def get_users(db: AsyncSession = Depends(get_db)):
     users = await crud.get_users(db=db)
     return users
 
 
 @router.get('/{user_id}', response_model=UserRead, dependencies=[Depends(admin_manager_user_permission)])
-async def get_user(user_id: int, db: AsyncSession = Depends(get_db), current_user = Depends(get_current_user)):
+async def get_user(user_id: int, db: AsyncSession = Depends(get_db)):
     user = await crud.get_user(db=db, user_id=user_id)
 
     if user:
@@ -36,7 +36,7 @@ async def get_user(user_id: int, db: AsyncSession = Depends(get_db), current_use
 
 
 @router.put('/{user_id}/update', dependencies=[Depends(admin_manager_user_permission)])
-async def update_user(user_id: int, new_user_data: UserUpdate, db: AsyncSession = Depends(get_db), current_user = Depends(get_current_user)):
+async def update_user(user_id: int, new_user_data: UserUpdate, db: AsyncSession = Depends(get_db)):
     
     updated_user = await crud.update_user(db=db, user_id=user_id, new_user_data=new_user_data)
 
@@ -49,7 +49,7 @@ async def update_user(user_id: int, new_user_data: UserUpdate, db: AsyncSession 
 
 
 @router.delete('/{user_id}/delete', dependencies=[Depends(admin_manager_user_permission)])
-async def delete_user(user_id: int, db: AsyncSession = Depends(get_db), current_user = Depends(get_current_user)):
+async def delete_user(user_id: int, db: AsyncSession = Depends(get_db)):
     user = await crud.get_user(db=db, user_id=user_id)
 
     if user:
