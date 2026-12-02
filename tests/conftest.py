@@ -54,7 +54,7 @@ async def test_user(async_client: AsyncClient):
     user_data = {
         "first_name": "Test",
         "last_name": "User",
-        "role": "Manager",
+        "role": "User",
         "department": "Finance",
         "email": "user@example.com",
         "password": "12345qqQ!",
@@ -102,3 +102,19 @@ async def test_deal(db_session: AsyncSession, test_customer, test_user: dict):
         description="Test desc for deal",
     )
     return await deal_crud.create_deal(db=db_session, new_deal_data=deal_data)
+
+
+@pytest.fixture
+async def test_admin_user(async_client: AsyncClient):
+    user_data = {
+        "first_name": "Test",
+        "last_name": "User",
+        "role": "Admin",
+        "department": "Finance",
+        "email": "admin_user@example.com",
+        "password": "12345qqQ!",
+    }
+    response = await async_client.post("/users/create", json=user_data)
+    user = response.json()
+    user["password"] = "12345qqQ!"
+    return user
