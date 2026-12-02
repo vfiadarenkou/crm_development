@@ -8,6 +8,10 @@ from crm.modules.users import crud
 
 from .schema import UserCreate, UserUpdate, UserRead
 
+from .models import UserModel
+
+from crm.models.enums import UserRole
+
 router = APIRouter(prefix='/users', tags=["Users"])
 
 
@@ -36,7 +40,13 @@ async def get_user(user_id: int, db: AsyncSession = Depends(get_db)):
 
 
 @router.put('/{user_id}/update', dependencies=[Depends(admin_manager_user_permission)])
-async def update_user(user_id: int, new_user_data: UserUpdate, db: AsyncSession = Depends(get_db)):
+async def update_user(user_id: int, new_user_data: UserUpdate, db: AsyncSession = Depends(get_db), current_user: UserModel = Depends[admin_manager_user_permission]):
+
+    if current_user.id != user_id and current_user.role != UserRole.ADMIN:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="You can only update data of your own account!",
+        )
     
     updated_user = await crud.update_user(db=db, user_id=user_id, new_user_data=new_user_data)
 
@@ -49,7 +59,8 @@ async def update_user(user_id: int, new_user_data: UserUpdate, db: AsyncSession 
 
 
 @router.delete('/{user_id}/delete', dependencies=[Depends(admin_manager_user_permission)])
-async def delete_user(user_id: int, db: AsyncSession = Depends(get_db)):
+async def delete_user(user_id: int, db: AsyncSession = Depends(get_db), current_user: UserModel = Depends[admin_manager_user_permission]):
+
     user = await crud.get_user(db=db, user_id=user_id)
 
     if user:
