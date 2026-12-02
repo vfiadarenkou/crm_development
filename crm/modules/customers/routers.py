@@ -3,11 +3,12 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from crm.core.database import get_db
 from crm.core.security import get_current_user
+from crm.core.permissions import admin_manager_user_permission
 from crm.modules.customers import crud
 
 from .schema import CustomerCreate, CustomerUpdate
 
-router = APIRouter(prefix='/customers', tags=["Customers"], dependencies=[Depends(get_current_user)])
+router = APIRouter(prefix='/customers', tags=["Customers"], dependencies=[Depends(admin_manager_user_permission)])
 
 
 @router.post('/create')
