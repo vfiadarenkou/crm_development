@@ -134,3 +134,31 @@ async def test_manager_user(async_client: AsyncClient):
     user = response.json()
     user["password"] = "12345qqQ!"
     return user
+
+
+@pytest.fixture
+async def admin_client(test_admin_user: dict):
+    transport = ASGITransport(app=application)
+    async with AsyncClient(transport=transport, base_url=BASE_URL) as client:
+        login_data = {
+            "username": test_admin_user["email"],
+            "password": test_admin_user["password"],
+        }
+        response = await client.post("/login", data=login_data)
+        token = response.json()["access_token"]
+        client.headers.update({"Authorization": f"Bearer {token}"})
+        yield client
+
+
+@pytest.fixture
+async def manager_client(test_manager_user: dict):
+    transport = ASGITransport(app=application)
+    async with AsyncClient(transport=transport, base_url=BASE_URL) as client:
+        login_data = {
+            "username": test_manager_user["email"],
+            "password": test_manager_user["password"],
+        }
+        response = await client.post("/login", data=login_data)
+        token = response.json()["access_token"]
+        client.headers.update({"Authorization": f"Bearer {token}"})
+        yield client
