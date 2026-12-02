@@ -5,7 +5,7 @@ from crm.modules.customers import crud
 
 
 @pytest.mark.asyncio
-async def test_create_customer(async_client: AsyncClient, auth_client):
+async def test_create_customer(manager_client):
     customer_data = {
         'name': "Test LLC",
         'phone': "123 563 (324)",
@@ -14,7 +14,7 @@ async def test_create_customer(async_client: AsyncClient, auth_client):
         'address': "Test St., Test State",
     }
 
-    response = await auth_client.post('/customers/create', json=customer_data)
+    response = await manager_client.post('/customers/create', json=customer_data)
 
     assert response.status_code == 200
     data = response.json()
@@ -23,7 +23,7 @@ async def test_create_customer(async_client: AsyncClient, auth_client):
 
 
 @pytest.mark.asyncio
-async def test_read_customers(async_client: AsyncClient, auth_client, test_customer):
+async def test_read_customers(manager_client, auth_client, test_customer):
     customer_data2 = {
         'name': "Test LLC2",
         'phone': "123 563 (324)2",
@@ -32,7 +32,7 @@ async def test_read_customers(async_client: AsyncClient, auth_client, test_custo
         'address': "Test St., Test State2",
     }
 
-    create_response = await auth_client.post("/customers/create", json=customer_data2)
+    create_response = await manager_client.post("/customers/create", json=customer_data2)
     assert create_response.status_code in (200, 201)
 
     response = await auth_client.get("/customers")
@@ -45,7 +45,7 @@ async def test_read_customers(async_client: AsyncClient, auth_client, test_custo
 
 
 @pytest.mark.asyncio
-async def test_read_customer(async_client: AsyncClient, auth_client, test_customer):
+async def test_read_customer(auth_client, test_customer):
     customer_id = test_customer.id
 
     response = await auth_client.get(f'/customers/{customer_id}')
@@ -57,7 +57,7 @@ async def test_read_customer(async_client: AsyncClient, auth_client, test_custom
 
 
 @pytest.mark.asyncio
-async def test_update_customer(async_client: AsyncClient, auth_client, test_customer):
+async def test_update_customer(manager_client, test_customer):
     customer_id = test_customer.id
 
     update_data = {
@@ -68,21 +68,21 @@ async def test_update_customer(async_client: AsyncClient, auth_client, test_cust
         'address': "upd_Test St., Test State",
     }
 
-    response = await auth_client.put(f'/customers/{customer_id}/update', json=update_data)
+    response = await manager_client.put(f'/customers/{customer_id}/update', json=update_data)
 
     assert response.status_code == 200
 
-    get_response = await auth_client.get(f"/customers/{customer_id}")
+    get_response = await manager_client.get(f"/customers/{customer_id}")
     data = get_response.json()
     assert data['name'] == update_data['name']
     assert data["website"] == update_data["website"]
 
 
 @pytest.mark.asyncio
-async def test_delete_customer(db_session: AsyncSession, async_client: AsyncClient, auth_client, test_customer):
+async def test_delete_customer(db_session: AsyncSession, manager_client, test_customer):
     customer_id = test_customer.id
 
-    response = await auth_client.delete(f'/customers/{customer_id}/delete')
+    response = await manager_client.delete(f'/customers/{customer_id}/delete')
 
     assert response.status_code in (200, 204)
 
