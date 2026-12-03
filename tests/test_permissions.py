@@ -58,3 +58,6 @@ import pytest
         ("DELETE", "/deals/1/delete", None),
     ],
 )
+async def test_user_forbidden_actions(auth_client, method, url, payload):
+    response = await auth_client.request(method=method, url=url, json=payload)
+    assert response.status_code == 403
