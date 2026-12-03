@@ -29,3 +29,32 @@ import pytest
             },
         ),
         ("DELETE", "/customers/1/delete", None),
+
+        # User can't CREATE, UPDATE, DELETE Deal
+        (
+            "POST",
+            "/deals/create",
+            {
+                "name": "Forbidden Deal",
+                "customer_id": 1,
+                "responsible_id": 1,
+                "price": "5000",
+                "stage": "Draft",
+                "description": "Desc",
+            },
+        ),
+        (
+            "PUT",
+            "/deals/1/update",
+            {
+                "name": "Upd Deal",
+                "customer_id": 1,
+                "responsible_id": 1,
+                "price": "5000",
+                "stage": "Draft",
+                "description": "Desc",
+            },
+        ),
+        ("DELETE", "/deals/1/delete", None),
+    ],
+)
