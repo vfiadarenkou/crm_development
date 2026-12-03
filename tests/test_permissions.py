@@ -90,3 +90,16 @@ async def test_user_can_modify_self(auth_client, test_user):
 
     del_res = await auth_client.delete(f"/users/{own_id}/delete")
     assert del_res.status_code == 200
+
+
+@pytest.mark.asyncio
+async def test_admin_can_modify_other_user(admin_client, test_user):
+    user_id = test_user["id"]
+
+    upd_res = await admin_client.put(f"/users/{user_id}/update", json={"first_name": "AdminUpdated"})
+    assert upd_res.status_code == 200
+    assert upd_res.json()["first_name"] == "AdminUpdated"
+
+    del_res = await admin_client.delete(f"/users/{user_id}/delete")
+    assert del_res.status_code == 200
+
