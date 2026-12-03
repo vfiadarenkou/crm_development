@@ -75,6 +75,15 @@ async def test_user_forbidden_actions(auth_client, method, url, payload):
         "/users/1",
     ],
 )
-async def test_user_allowed_read_actions(auth_client, test_customer, test_deal, url):
+async def test_user_allowed_read_actions(auth_client, url):
     response = await auth_client.get(url)
     assert response.status_code == 200
+
+
+@pytest.mark.asyncio
+async def test_user_can_modify_self(auth_client, test_user):
+    own_id = test_user["id"]
+
+    upd_res = await auth_client.put(f"/users/{own_id}/update", json={"first_name": "SelfUpdated"})
+    assert upd_res.status_code == 200
+    assert upd_res.json()["first_name"] == "SelfUpdated"
