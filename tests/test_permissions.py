@@ -113,3 +113,14 @@ async def test_user_cannot_modify_other_user(auth_client, test_admin_user):
 
     assert upd_res.status_code == 403
     assert del_res.status_code == 403
+
+
+@pytest.mark.asyncio
+async def test_manager_cannot_modify_other_user(manager_client, test_admin_user):
+    other_id = test_admin_user["id"]
+
+    upd_res = await manager_client.put(f"/users/{other_id}/update", json={"first_name": "Hacked"})
+    del_res = await manager_client.delete(f"/users/{other_id}/delete")
+
+    assert upd_res.status_code == 403
+    assert del_res.status_code == 403
