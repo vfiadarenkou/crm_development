@@ -6,7 +6,10 @@ from crm.core.permissions import admin_manager_user_permission
 from crm.models.enums import UserRole
 from crm.modules.users import crud
 
-from .models import UserModel
+# <<<<<<< feature/enums-and-rbac
+# from .models import UserModel
+# =======
+# >>>>>>> main
 from .schema import UserCreate, UserRead, UserUpdate
 
 router = APIRouter(prefix='/users', tags=["Users"])

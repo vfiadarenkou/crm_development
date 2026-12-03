@@ -1,7 +1,8 @@
 import pytest
 from httpx import AsyncClient
-from crm.modules.deals import crud
 from sqlalchemy.ext.asyncio import AsyncSession
+
+from crm.modules.deals import crud
 
 
 @pytest.mark.asyncio
@@ -16,6 +17,7 @@ async def test_create_deal(manager_client, test_user, test_customer):
     }
 
     response = await manager_client.post(f'/deals/create', json=deal_data)
+    response = await auth_client.post('/deals/create', json=deal_data)
 
     assert response.status_code == 200
     data = response.json()
@@ -35,6 +37,7 @@ async def test_read_deals(manager_client, auth_client, test_deal, test_customer,
     }
 
     create_response = await manager_client.post(f'/deals/create', json=deal_data2)
+    create_response = await auth_client.post('/deals/create', json=deal_data2)
     assert create_response.status_code in (200, 201)
 
     response = await auth_client.get("/deals")
