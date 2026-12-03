@@ -87,3 +87,6 @@ async def test_user_can_modify_self(auth_client, test_user):
     upd_res = await auth_client.put(f"/users/{own_id}/update", json={"first_name": "SelfUpdated"})
     assert upd_res.status_code == 200
     assert upd_res.json()["first_name"] == "SelfUpdated"
+
+    del_res = await auth_client.delete(f"/users/{own_id}/delete")
+    assert del_res.status_code == 200
