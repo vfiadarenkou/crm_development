@@ -6,7 +6,7 @@ from crm.modules.deals import crud
 
 
 @pytest.mark.asyncio
-async def test_create_deal(async_client: AsyncClient, auth_client, test_user, test_customer):
+async def test_create_deal(manager_client, test_user, test_customer):
     deal_data = {
         "name": "Test deal",
         "customer_id": test_customer.id,
@@ -16,6 +16,7 @@ async def test_create_deal(async_client: AsyncClient, auth_client, test_user, te
         "description": "Test desc for deal",
     }
 
+    response = await manager_client.post(f'/deals/create', json=deal_data)
     response = await auth_client.post('/deals/create', json=deal_data)
 
     assert response.status_code == 200
@@ -25,7 +26,7 @@ async def test_create_deal(async_client: AsyncClient, auth_client, test_user, te
 
 
 @pytest.mark.asyncio
-async def test_read_deals(auth_client, test_deal, test_customer, test_user: dict):
+async def test_read_deals(manager_client, auth_client, test_deal, test_customer, test_user: dict):
     deal_data2 = {
         "name": "Test deal2",
         "customer_id": test_customer.id,
@@ -35,6 +36,7 @@ async def test_read_deals(auth_client, test_deal, test_customer, test_user: dict
         "description": "Test desc for deal2",
     }
 
+    create_response = await manager_client.post(f'/deals/create', json=deal_data2)
     create_response = await auth_client.post('/deals/create', json=deal_data2)
     assert create_response.status_code in (200, 201)
 
@@ -48,7 +50,7 @@ async def test_read_deals(auth_client, test_deal, test_customer, test_user: dict
 
 
 @pytest.mark.asyncio
-async def test_read_deal(async_client: AsyncClient, auth_client, test_deal):
+async def test_read_deal(auth_client, test_deal):
     deal_id = test_deal.id
 
     response = await auth_client.get(f'/deals/{deal_id}')
@@ -63,7 +65,7 @@ async def test_read_deal(async_client: AsyncClient, auth_client, test_deal):
 
 
 @pytest.mark.asyncio
-async def test_update_deal(auth_client, test_deal):
+async def test_update_deal(manager_client, test_deal):
     deal_id = test_deal.id
 
     update_data = {
@@ -75,11 +77,11 @@ async def test_update_deal(auth_client, test_deal):
         "description": "Updated desc for deal",
     }
 
-    response = await auth_client.put(f"/deals/{deal_id}/update", json=update_data)
+    response = await manager_client.put(f"/deals/{deal_id}/update", json=update_data)
 
     assert response.status_code == 200
 
-    get_response = await auth_client.get(f"/deals/{deal_id}")
+    get_response = await manager_client.get(f"/deals/{deal_id}")
     assert get_response.status_code == 200
     data = get_response.json()
     assert data["name"] == update_data["name"]
@@ -89,10 +91,10 @@ async def test_update_deal(auth_client, test_deal):
 
 
 @pytest.mark.asyncio
-async def test_delete_deal(db_session: AsyncSession, async_client: AsyncClient, auth_client, test_deal):
+async def test_delete_deal(db_session: AsyncSession, manager_client, test_deal):
     deal_id = test_deal.id
 
-    response = await auth_client.delete(f'/deals/{deal_id}/delete')
+    response = await manager_client.delete(f'/deals/{deal_id}/delete')
 
     assert response.status_code in (200, 204)
 

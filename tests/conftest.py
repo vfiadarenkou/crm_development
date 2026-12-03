@@ -54,7 +54,7 @@ async def test_user(async_client: AsyncClient):
     user_data = {
         "first_name": "Test",
         "last_name": "User",
-        "role": "Manager",
+        "role": "User",
         "department": "Finance",
         "email": "user@example.com",
         "password": "12345qqQ!",
@@ -102,3 +102,64 @@ async def test_deal(db_session: AsyncSession, test_customer, test_user: dict):
         description="Test desc for deal",
     )
     return await deal_crud.create_deal(db=db_session, new_deal_data=deal_data)
+
+
+@pytest.fixture
+async def test_admin_user(async_client: AsyncClient):
+    user_data = {
+        "first_name": "Test",
+        "last_name": "User",
+        "role": "Admin",
+        "department": "Finance",
+        "email": "admin_user@example.com",
+        "password": "12345qqQ!",
+    }
+    response = await async_client.post("/users/create", json=user_data)
+    user = response.json()
+    user["password"] = "12345qqQ!"
+    return user
+
+
+@pytest.fixture
+async def test_manager_user(async_client: AsyncClient):
+    user_data = {
+        "first_name": "Test",
+        "last_name": "User",
+        "role": "Manager",
+        "department": "Finance",
+        "email": "manager_user@example.com",
+        "password": "12345qqQ!",
+    }
+    response = await async_client.post("/users/create", json=user_data)
+    user = response.json()
+    user["password"] = "12345qqQ!"
+    return user
+
+
+@pytest.fixture
+async def admin_client(test_admin_user: dict):
+    transport = ASGITransport(app=application)
+    async with AsyncClient(transport=transport, base_url=BASE_URL) as client:
+        login_data = {
+            "username": test_admin_user["email"],
+            "password": test_admin_user["password"],
+        }
+        response = await client.post("/login", data=login_data)
+        token = response.json()["access_token"]
+        client.headers.update({"Authorization": f"Bearer {token}"})
+        yield client
+
+
+@pytest.fixture
+async def manager_client(test_manager_user: dict):
+    transport = ASGITransport(app=application)
+    async with AsyncClient(transport=transport, base_url=BASE_URL) as client:
+        login_data = {
+            "username": test_manager_user["email"],
+            "password": test_manager_user["password"],
+        }
+        response = await client.post("/login", data=login_data)
+        token = response.json()["access_token"]
+        client.headers.update({"Authorization": f"Bearer {token}"})
+        yield client
+        
