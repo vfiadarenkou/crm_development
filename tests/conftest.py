@@ -54,7 +54,6 @@ async def test_user(async_client: AsyncClient):
     user_data = {
         "first_name": "Test",
         "last_name": "User",
-        "role": "User",
         "department": "Finance",
         "email": "user@example.com",
         "password": "12345qqQ!",
@@ -105,11 +104,10 @@ async def test_deal(db_session: AsyncSession, test_customer, test_user: dict):
 
 
 @pytest.fixture
-async def test_admin_user(async_client: AsyncClient):
+async def test_admin_user(async_client: AsyncClient, db_session: AsyncSession):
     user_data = {
         "first_name": "Test",
         "last_name": "User",
-        "role": "Admin",
         "department": "Finance",
         "email": "admin_user@example.com",
         "password": "12345qqQ!",
@@ -121,11 +119,10 @@ async def test_admin_user(async_client: AsyncClient):
 
 
 @pytest.fixture
-async def test_manager_user(async_client: AsyncClient):
+async def test_manager_user(async_client: AsyncClient, db_session: AsyncSession):
     user_data = {
         "first_name": "Test",
         "last_name": "User",
-        "role": "Manager",
         "department": "Finance",
         "email": "manager_user@example.com",
         "password": "12345qqQ!",
