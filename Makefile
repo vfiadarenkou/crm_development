@@ -9,3 +9,12 @@ test:
 
 create-admin:
 	uv  run python -m scripts.create_admin.py
+
+db-upgrade:
+	uv run alembic upgrade head
+
+db-migrate:
+	uv run alembic revision --autogenerate -m "$(message)"
+
+db-connect:
+	psql -U postgres -d crm_db -h localhost
