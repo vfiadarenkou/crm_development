@@ -141,6 +141,13 @@ async def test_manager_user(async_client: AsyncClient, db_session: AsyncSession)
     }
     response = await async_client.post("/users/create", json=user_data)
     user = response.json()
+    
+    await user_crud.update_user(
+        db=db_session,
+        user_id=user["id"],
+        new_user_data=UserRoleUpdate(role=UserRole.MANAGER),
+    )
+
     user["password"] = "12345qqQ!"
     return user
 
