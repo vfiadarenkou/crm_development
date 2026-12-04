@@ -29,3 +29,7 @@ class UserUpdate(BaseModel):
     department: str | None = None
     email : EmailStr | None = None
     password: str | None = None
+
+
+class UserRoleUpdate(BaseModel):
+    role: UserRole
