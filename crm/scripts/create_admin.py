@@ -1,6 +1,7 @@
 
-
-
+import asyncio
+from crm.modules.users.schema import UserCreate
+from pydantic import ValidationError
 from getpass import getpass
 
 from crm.models.enums import Department
@@ -15,10 +16,14 @@ async def main():
     department = input(f"Department ({'/'.join(departments)}): ").strip()
     password = getpass("Password: ")
 
-    userd_data = {
-        "first_name": first_name,
-        "last_name": last_name,
-        "email": email,
-        "department": department,
-        "password": password,
-    }
+    try:
+        user_data = UserCreate(
+            first_name=first_name,
+            last_name=last_name,
+            email=email,
+            department=department,
+            password=password
+        )    
+    except ValidationError as e:
+        print("Validation error creating user:", e)
+        return
