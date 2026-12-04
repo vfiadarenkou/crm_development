@@ -7,5 +7,5 @@ start-server:
 test:
 	pytest tests
 
-venv:
-	source .venv/bin/activate
+create-admin:
+	uv  run python -m scripts.create_admin.py
