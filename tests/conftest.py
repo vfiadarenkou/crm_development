@@ -9,6 +9,11 @@ from crm.modules.deals import crud as deal_crud
 from crm.modules.deals.schema import DealCreate
 from main import app as application
 
+from crm.models.enums import UserRole
+from crm.modules.users import crud as user_crud
+from crm.modules.users.schema import UserRoleUpdate
+
+
 TEST_BASE_URL = "sqlite+aiosqlite:///:memory:"
 engine_test = create_async_engine(TEST_BASE_URL, echo=False)
 TestingSessionLocal = async_sessionmaker(expire_on_commit=False, class_=AsyncSession, bind=engine_test)
@@ -114,6 +119,13 @@ async def test_admin_user(async_client: AsyncClient, db_session: AsyncSession):
     }
     response = await async_client.post("/users/create", json=user_data)
     user = response.json()
+
+    await user_crud.update_user(
+        db=db_session,
+        user_id=user["id"],
+        new_user_data=UserRoleUpdate(role=UserRole.ADMIN),
+    )
+
     user["password"] = "12345qqQ!"
     return user
 
