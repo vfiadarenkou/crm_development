@@ -14,4 +14,11 @@ async def main():
     departments = [d.value for d in Department]
     department = input(f"Department ({'/'.join(departments)}): ").strip()
     password = getpass("Password: ")
-    ...
+
+    userd_data = {
+        "first_name": first_name,
+        "last_name": last_name,
+        "email": email,
+        "department": department,
+        "password": password,
+    }
