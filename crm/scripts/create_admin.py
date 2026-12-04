@@ -1,10 +1,12 @@
 
 import asyncio
-from crm.modules.users.schema import UserCreate
+from crm.core.database import AsyncSessionLocal
+from crm.modules.customers import crud
+from crm.modules.users.schema import UserCreate, UserRoleUpdate
 from pydantic import ValidationError
 from getpass import getpass
 
-from crm.models.enums import Department
+from crm.models.enums import Department, UserRole
 
 
 async def main():
@@ -27,3 +29,19 @@ async def main():
     except ValidationError as e:
         print("Validation error creating user:", e)
         return
+    
+    async with AsyncSessionLocal() as db:
+        try:
+            user = await crud.create_user(db=db, new_user_data=user_data)
+            admin_user = await crud.update_user(
+                db=db,
+                user_id=user.id,
+                new_user_data=UserRoleUpdate(role=UserRole.ADMIN),
+            )
+            print(f"\nSuccess! Administrator {admin_user.email} (ID: {admin_user.id}) created.")
+        except Exception as e:
+            print(f"\nError occurred: {e}")
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
