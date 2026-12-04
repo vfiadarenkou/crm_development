@@ -2,15 +2,12 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from crm.core.database import get_db
-from crm.core.permissions import admin_manager_user_permission
+from crm.core.permissions import admin_manager_user_permission, admin_permission
 from crm.models.enums import UserRole
 from crm.modules.users import crud
 
-# <<<<<<< feature/enums-and-rbac
-# from .models import UserModel
-# =======
-# >>>>>>> main
-from .schema import UserCreate, UserRead, UserUpdate
+from .models import UserModel
+from .schema import UserCreate, UserRead, UserUpdate, UserRoleUpdate
 
 router = APIRouter(prefix='/users', tags=["Users"])
 
@@ -79,6 +76,23 @@ async def delete_user(
     if user:
         await crud.delete_user(db=db, user_id=user_id)
         return
+    else:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="User not found"
+        )
+
+
+@router.put('/{user_id}/role',response_model=UserRead, dependencies=[Depends(admin_permission)])
+async def user_role(        
+    user_id: int,
+    upd_role: UserRoleUpdate,
+    db: AsyncSession = Depends(get_db),
+):
+
+    updated_user = await crud.update_user(db=db, user_id=user_id, new_user_data=upd_role)
+
+    if updated_user:
+        return updated_user
     else:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND, detail="User not found"

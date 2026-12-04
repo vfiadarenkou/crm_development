@@ -9,6 +9,11 @@ from crm.modules.deals import crud as deal_crud
 from crm.modules.deals.schema import DealCreate
 from main import app as application
 
+from crm.models.enums import UserRole
+from crm.modules.users import crud as user_crud
+from crm.modules.users.schema import UserRoleUpdate
+
+
 TEST_BASE_URL = "sqlite+aiosqlite:///:memory:"
 engine_test = create_async_engine(TEST_BASE_URL, echo=False)
 TestingSessionLocal = async_sessionmaker(expire_on_commit=False, class_=AsyncSession, bind=engine_test)
@@ -54,7 +59,6 @@ async def test_user(async_client: AsyncClient):
     user_data = {
         "first_name": "Test",
         "last_name": "User",
-        "role": "User",
         "department": "Finance",
         "email": "user@example.com",
         "password": "12345qqQ!",
@@ -105,33 +109,45 @@ async def test_deal(db_session: AsyncSession, test_customer, test_user: dict):
 
 
 @pytest.fixture
-async def test_admin_user(async_client: AsyncClient):
+async def test_admin_user(async_client: AsyncClient, db_session: AsyncSession):
     user_data = {
         "first_name": "Test",
         "last_name": "User",
-        "role": "Admin",
         "department": "Finance",
         "email": "admin_user@example.com",
         "password": "12345qqQ!",
     }
     response = await async_client.post("/users/create", json=user_data)
     user = response.json()
+
+    await user_crud.update_user(
+        db=db_session,
+        user_id=user["id"],
+        new_user_data=UserRoleUpdate(role=UserRole.ADMIN),
+    )
+
     user["password"] = "12345qqQ!"
     return user
 
 
 @pytest.fixture
-async def test_manager_user(async_client: AsyncClient):
+async def test_manager_user(async_client: AsyncClient, db_session: AsyncSession):
     user_data = {
         "first_name": "Test",
         "last_name": "User",
-        "role": "Manager",
         "department": "Finance",
         "email": "manager_user@example.com",
         "password": "12345qqQ!",
     }
     response = await async_client.post("/users/create", json=user_data)
     user = response.json()
+    
+    await user_crud.update_user(
+        db=db_session,
+        user_id=user["id"],
+        new_user_data=UserRoleUpdate(role=UserRole.MANAGER),
+    )
+
     user["password"] = "12345qqQ!"
     return user
 
