@@ -8,7 +8,7 @@ test:
 	pytest tests
 
 create-admin:
-	uv  run python -m scripts.create_admin.py
+	uv  run python -m crm.scripts.create_admin.py
 
 db-upgrade:
 	uv run alembic upgrade head
