@@ -7,5 +7,8 @@ class PaginationParams(BaseModel):
     offset: Optional[int] = Field(default=0, ge=0, description="Offset for pagination")
 
 
-class PagindationResponse(Generic[TypeVar("T")], BaseModel):
-    ...
+class PaginationResponse(Generic[TypeVar("T")], BaseModel):
+    items: int
+    total: int
+    limit: int
+    offset: int
