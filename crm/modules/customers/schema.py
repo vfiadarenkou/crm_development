@@ -1,4 +1,5 @@
 from pydantic import BaseModel, EmailStr
+from crm.modules.customers.models import CustomerModel
 
 
 class CustomerBase(BaseModel):
@@ -31,3 +32,7 @@ class CustomerFilter(BaseModel):
     email: str | None = None
     website: str | None = None
     address: str | None = None
+
+    def apply_filters(self, query):
+        ...
+        return query
