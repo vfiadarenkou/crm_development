@@ -4,6 +4,7 @@ from sqlalchemy.future import select
 from .models import CustomerModel
 from .schema import CustomerCreate, CustomerUpdate
 
+from crm.common.pagination import PaginationParams, PaginationResponse
 
 async def create_customer(db: AsyncSession, new_customer_data: CustomerCreate) -> CustomerModel | None:
     db_new_customer = CustomerModel(**new_customer_data.model_dump())
