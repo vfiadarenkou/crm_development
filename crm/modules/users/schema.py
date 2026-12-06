@@ -33,3 +33,11 @@ class UserUpdate(BaseModel):
 
 class UserRoleUpdate(BaseModel):
     role: UserRole
+
+
+
+class DealFilter(BaseModel):
+    ...
+
+    def apply_filters(self, query):
+        ...
