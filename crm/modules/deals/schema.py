@@ -40,8 +40,6 @@ class DealFilter(BaseModel):
     def apply_filters(self, query):
         str_conditions = {
             DealModel.name: self.name,
-            DealModel.customer_id: self.customer,
-            DealModel.responsible_id: self.responsible,
             DealModel.price: self.price,
             DealModel.description: self.description,
         }
@@ -50,11 +48,13 @@ class DealFilter(BaseModel):
             if value is not None:
                 query = query.where(field.ilike(f"%{value}%"))
 
-        enum_conditions = {
+        enum_int_conditions = {
+            DealModel.customer_id: self.customer,
+            DealModel.responsible_id: self.responsible,
             DealModel.stage: self.stage,
         }
 
-        for field, value in enum_conditions.items():
+        for field, value in enum_int_conditions.items():
             if value is not None:
                 query = query.where(field == value)
 
