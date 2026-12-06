@@ -35,10 +35,14 @@ class CustomerFilter(BaseModel):
 
     def apply_filters(self, query):
         conditions = {
-
+            CustomerModel.name: self.name,
+            CustomerModel.phone: self.phone,
+            CustomerModel.email: self.email,
+            CustomerModel.website: self.website,
+            CustomerModel.address: self.address,
         }
 
-        for field, condition in conditions.items():
-            if field is not None:
-                query = query.filter(condition(field))
+        for field, value in conditions.items():
+            if value is not None:
+                query = query.where(field.ilike(f"%{value}%"))
         return query
