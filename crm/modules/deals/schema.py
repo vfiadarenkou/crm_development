@@ -29,7 +29,12 @@ class DealUpdate(BaseModel):
 
 
 class DealFilter(BaseModel):
-    ... # Define filter fields for deals
+    name: str | None = None
+    customer: int | None = None
+    responsible: int | None = None
+    stage: DealStage | None = None
+    price: int | None = None
+    description: str | None = None
 
     def apply_filters(self, query):
         ...
