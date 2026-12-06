@@ -40,7 +40,6 @@ class DealFilter(BaseModel):
     def apply_filters(self, query):
         str_conditions = {
             DealModel.name: self.name,
-            DealModel.price: self.price,
             DealModel.description: self.description,
         }
 
@@ -51,6 +50,7 @@ class DealFilter(BaseModel):
         enum_int_conditions = {
             DealModel.customer_id: self.customer,
             DealModel.responsible_id: self.responsible,
+            DealModel.price: self.price,
             DealModel.stage: self.stage,
         }
 
