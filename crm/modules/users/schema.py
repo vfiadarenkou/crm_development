@@ -1,6 +1,8 @@
 from pydantic import BaseModel, ConfigDict, EmailStr
 from crm.models.enums import UserRole, Department
 
+from crm.modules.users.models import UserModel
+
 
 class UserBase(BaseModel):
     first_name: str
@@ -36,17 +38,19 @@ class UserRoleUpdate(BaseModel):
 
 
 
-class DealFilter(BaseModel):
+class UserFilter(BaseModel):
     first_name: str | None = None
     last_name: str | None = None
+    role: str | None = None
     department: str | None = None
     email: str | None = None
 
     def apply_filters(self, query):
-        
+
         conditions = {
-            DealModel.Name: self.first_name,
-            DealModel.LastName: self.last_name,
-            DealModel.Department: self.department,
-            DealModel.Email: self.email
+            UserModel.first_name: self.first_name,
+            UserModel.last_name: self.last_name,
+            UserModel.role: self.role,
+            UserModel.department: self.department,
+            UserModel.email: self.email
         }
