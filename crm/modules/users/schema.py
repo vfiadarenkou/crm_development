@@ -43,4 +43,10 @@ class DealFilter(BaseModel):
     email: str | None = None
 
     def apply_filters(self, query):
-        ...
+        
+        conditions = {
+            DealModel.Name: self.first_name,
+            DealModel.LastName: self.last_name,
+            DealModel.Department: self.department,
+            DealModel.Email: self.email
+        }
