@@ -26,3 +26,10 @@ class DealUpdate(BaseModel):
     price: int | None = None
     stage: str | None = None # ENUM
     description: str | None = None
+
+
+class DealFilter(BaseModel):
+    ...
+
+    def apply_filters(self, query):
+        ...
