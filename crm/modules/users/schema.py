@@ -54,3 +54,8 @@ class UserFilter(BaseModel):
             UserModel.department: self.department,
             UserModel.email: self.email
         }
+
+        for field, value in conditions.items():
+            if value is not None:
+                query = query.where(field.ilike(f"%{value}%"))
+            return query
