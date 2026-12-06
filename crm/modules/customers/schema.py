@@ -34,5 +34,8 @@ class CustomerFilter(BaseModel):
     address: str | None = None
 
     def apply_filters(self, query):
+        conditions = {
+
+        }
         ...
         return query
