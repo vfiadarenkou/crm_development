@@ -37,5 +37,8 @@ class CustomerFilter(BaseModel):
         conditions = {
 
         }
-        ...
+
+        for field, condition in conditions.items():
+            if field is not None:
+                query = query.filter(condition(field))
         return query
