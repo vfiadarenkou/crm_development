@@ -37,7 +37,10 @@ class UserRoleUpdate(BaseModel):
 
 
 class DealFilter(BaseModel):
-    ...
+    first_name: str | None = None
+    last_name: str | None = None
+    department: str | None = None
+    email: str | None = None
 
     def apply_filters(self, query):
         ...
