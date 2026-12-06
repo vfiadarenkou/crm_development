@@ -45,3 +45,17 @@ class DealFilter(BaseModel):
             DealModel.price: self.price,
             DealModel.description: self.description,
         }
+
+        for field, value in str_conditions.items():
+            if value is not None:
+                query = query.where(field.ilike(f"%{value}%"))
+
+        enum_conditions = {
+            DealModel.stage: self.stage,
+        }
+
+        for field, value in enum_conditions.items():
+            if value is not None:
+                query = query.where(field == value)
+
+        return query
