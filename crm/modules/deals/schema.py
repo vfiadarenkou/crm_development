@@ -1,6 +1,7 @@
 from pydantic import BaseModel
 from crm.common.enums import DealStage
 
+from crm.modules.deals.models import DealModel
 
 class DealBase(BaseModel):
     name: str
@@ -37,4 +38,10 @@ class DealFilter(BaseModel):
     description: str | None = None
 
     def apply_filters(self, query):
-        ...
+        str_conditions = {
+            DealModel.name: self.name,
+            DealModel.customer_id: self.customer,
+            DealModel.responsible_id: self.responsible,
+            DealModel.price: self.price,
+            DealModel.description: self.description,
+        }
