@@ -1,11 +1,11 @@
 from pydantic import BaseModel
-from crm.models.enums import DealStage
+from crm.common.enums import DealStage
 
 
 class DealBase(BaseModel):
     name: str
-    customer_id: int #ENUM
-    responsible_id: int #ENUM
+    customer_id: int
+    responsible_id: int
     price: int
     stage: DealStage
     description: str | None = None
@@ -21,15 +21,15 @@ class DealRead(DealBase):
 
 class DealUpdate(BaseModel):
     name: str | None = None
-    customer_id: int | None = None #ENUM
-    responsible_id: int | None = None #ENUM
+    customer_id: int | None = None
+    responsible_id: int | None = None
     price: int | None = None
-    stage: str | None = None # ENUM
+    stage: DealStage | None = None
     description: str | None = None
 
 
 class DealFilter(BaseModel):
-    ...
+    ... # Define filter fields for deals
 
     def apply_filters(self, query):
         ...
