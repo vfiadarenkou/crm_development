@@ -1,3 +1,5 @@
+from sqlalchemy import func, select
+
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
 
@@ -22,14 +24,18 @@ async def get_customer(db: AsyncSession, customer_id: int) -> CustomerModel | No
 async def get_customers(
         db: AsyncSession,
         pagination: PaginationParams,
-        filter: CustomerFilter | None) -> tuple[list[CustomerModel], int]:
+        filters: CustomerFilter | None) -> tuple[list[CustomerModel], int]:
 
-    query = ...
+    query = filters.apply_filters(select(CustomerModel))
 
     count_query = select(CustomerModel) 
+    total = ...
 
-    customer = await db.execute(select(CustomerModel))
-    return customer.scalars().all()
+    query = ...
+    result = await db.execute(query)
+    customers = result.scalars().all()
+
+    return customers, total
 
 
 async def update_customer(db: AsyncSession, customer_id: int, new_customer_data: CustomerUpdate) -> CustomerModel | None:
