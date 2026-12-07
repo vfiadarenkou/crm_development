@@ -24,14 +24,14 @@ async def get_customer(db: AsyncSession, customer_id: int) -> CustomerModel | No
 async def get_customers(
         db: AsyncSession,
         pagination: PaginationParams,
-        filters: CustomerFilter | None) -> tuple[list[CustomerModel], int]:
+        filters: CustomerFilter) -> tuple[list[CustomerModel], int]:
 
     query = filters.apply_filters(select(CustomerModel))
 
-    count_query = select(CustomerModel) 
-    total = ...
+    count_query = select(func.count()).select_from(query.subquery())
+    total = await db.scalar(count_query) or 0
 
-    query = ...
+    query = query.offset(pagination.offset).limit(pagination.limit)
     result = await db.execute(query)
     customers = result.scalars().all()
 
