@@ -6,7 +6,7 @@ from crm.modules.users.schema import UserCreate, UserRoleUpdate
 from pydantic import ValidationError
 from getpass import getpass
 
-from crm.models.enums import Department, UserRole
+from crm.common.enums import Department, UserRole
 
 
 async def main():

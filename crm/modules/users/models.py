@@ -1,7 +1,7 @@
 from sqlalchemy.orm import Mapped, mapped_column
 
 from crm.core.database import Base
-from crm.models.enums import UserRole
+from crm.common.enums import UserRole
 
 
 class UserModel(Base):

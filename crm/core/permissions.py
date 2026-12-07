@@ -1,5 +1,5 @@
 from fastapi import Depends, HTTPException, status
-from crm.models.enums import UserRole
+from crm.common.enums import UserRole
 from crm.modules.users.models import UserModel
 
 from crm.core.security import get_current_user

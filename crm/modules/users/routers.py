@@ -3,7 +3,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from crm.core.database import get_db
 from crm.core.permissions import admin_manager_user_permission, admin_permission
-from crm.models.enums import UserRole
+from crm.common.enums import UserRole
 from crm.modules.users import crud
 
 from .models import UserModel

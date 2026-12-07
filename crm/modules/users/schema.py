@@ -1,9 +1,9 @@
 from pydantic import BaseModel, ConfigDict, EmailStr
-from crm.models.enums import UserRole, Department
+from crm.common.enums import UserRole, Department
 
 from crm.modules.users.models import UserModel
 
-from crm.common.enums import UserRole, UserDepartment
+from crm.common.enums import UserRole, Department
 
 
 class UserBase(BaseModel):
@@ -44,7 +44,7 @@ class UserFilter(BaseModel):
     first_name: str | None = None
     last_name: str | None = None
     role: UserRole | None = None
-    department: UserDepartment | None = None
+    department: Department | None = None
     email: str | None = None
 
     def apply_filters(self, query):

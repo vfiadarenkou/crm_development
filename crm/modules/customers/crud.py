@@ -2,7 +2,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
 
 from .models import CustomerModel
-from .schema import CustomerCreate, CustomerUpdate
+from .schema import CustomerCreate, CustomerUpdate, CustomerFilter
 
 from crm.common.pagination import PaginationParams, PaginationResponse
 

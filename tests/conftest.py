@@ -9,7 +9,7 @@ from crm.modules.deals import crud as deal_crud
 from crm.modules.deals.schema import DealCreate
 from main import app as application
 
-from crm.models.enums import UserRole
+from crm.common.enums import UserRole
 from crm.modules.users import crud as user_crud
 from crm.modules.users.schema import UserRoleUpdate
 
