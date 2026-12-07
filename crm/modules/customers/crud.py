@@ -19,7 +19,15 @@ async def get_customer(db: AsyncSession, customer_id: int) -> CustomerModel | No
     return customer.scalars().first()
 
 
-async def get_customers(db: AsyncSession) -> list[CustomerModel]:
+async def get_customers(
+        db: AsyncSession,
+        pagination: PaginationParams,
+        filter: CustomerFilter | None) -> tuple[list[CustomerModel], int]:
+
+    query = ...
+
+    count_query = select(CustomerModel) 
+
     customer = await db.execute(select(CustomerModel))
     return customer.scalars().all()
 
