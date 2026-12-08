@@ -28,7 +28,7 @@ async def get_customers(
         ):
     customers, total = await crud.get_customers(db=db, pagination=pagination, filters=filter)
     return {
-        'customers': customers,
+        'items': customers,
         'total': total,
         'limit': pagination.limit,
         'offset': pagination.offset
