@@ -1,4 +1,4 @@
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, EmailStr, ConfigDict
 from crm.modules.customers.models import CustomerModel
 
 
@@ -15,7 +15,8 @@ class CustomerCreate(CustomerBase):
 
 
 class CustomerRead(CustomerBase):
-    pass
+    id: int
+    model_config = ConfigDict(from_attributes=True)
 
 
 class CustomerUpdate(BaseModel):
