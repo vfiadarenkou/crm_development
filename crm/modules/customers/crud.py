@@ -24,7 +24,8 @@ async def get_customer(db: AsyncSession, customer_id: int) -> CustomerModel | No
 async def get_customers(
         db: AsyncSession,
         pagination: PaginationParams,
-        filters: CustomerFilter) -> tuple[list[CustomerModel], int]:
+        filters: CustomerFilter
+        ) -> tuple[list[CustomerModel], int]:
 
     query = filters.apply_filters(select(CustomerModel))
 

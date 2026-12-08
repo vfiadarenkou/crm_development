@@ -6,6 +6,9 @@ from crm.core.security import get_password_hash
 from .models import UserModel
 from .schema import UserCreate, UserUpdate
 
+from crm.modules.users.schema import UserFilter
+from crm.common.pagination import PaginationParams, PaginationResponse
+
 
 async def create_user(db: AsyncSession, new_user_data: UserCreate) -> UserModel:
 
@@ -27,7 +30,11 @@ async def get_user(db: AsyncSession, user_id: int) -> UserModel | None:
     return user.scalars().first()
 
 
-async def get_users(db: AsyncSession) -> list[UserModel]:
+async def get_users(
+        db: AsyncSession,
+        pagination: PaginationParams,
+        filters: UserFilter,
+        ) -> tuple[list[UserModel], int]:
     users = await db.execute(select(UserModel))
     return users.scalars().all()
 
