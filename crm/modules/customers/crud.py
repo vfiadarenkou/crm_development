@@ -31,7 +31,7 @@ async def get_customers(
     count_query = select(func.count()).select_from(query.subquery())
     total = await db.scalar(count_query) or 0
 
-    query = query.offset(pagination.offset).limit(pagination.limit)
+    query = query.order_by(CustomerModel.id).offset(pagination.offset).limit(pagination.limit)
     result = await db.execute(query)
     customers = result.scalars().all()
 
