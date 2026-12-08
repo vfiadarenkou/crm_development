@@ -6,7 +6,7 @@ from crm.core.security import get_current_user
 from crm.core.permissions import admin_manager_permission, admin_manager_user_permission
 from crm.modules.customers import crud
 
-from .schema import CustomerCreate, CustomerUpdate
+from .schema import CustomerCreate, CustomerUpdate, CustomerRead
 
 from crm.modules.customers.schema import CustomerFilter
 from crm.common.pagination import PaginationParams, PaginationResponse
@@ -20,14 +20,19 @@ async def create_customer(new_customer_data: CustomerCreate, db: AsyncSession = 
     return new_customer
 
 
-@router.get('', dependencies=[Depends(admin_manager_user_permission)])
+@router.get('', dependencies=[Depends(admin_manager_user_permission)], response_model=PaginationResponse[CustomerRead])
 async def get_customers(
-    filter: ...,
-    pagination: Cust,
+    filter: CustomerFilter = Depends(),
+    pagination: PaginationParams = Depends(),
     db: AsyncSession = Depends(get_db)
-    ):
-    customers = await crud.get_customers(db=db)
-    return customers
+        ):
+    customers, total = await crud.get_customers(db=db, pagination=pagination, filters=filter)
+    return {
+        'customers': customers,
+        'total': total,
+        'limit': pagination.limit,
+        'offset': pagination.offset
+    }
 
 
 @router.get('/{customer_id}', dependencies=[Depends(admin_manager_user_permission)])
