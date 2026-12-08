@@ -8,6 +8,9 @@ from crm.modules.customers import crud
 
 from .schema import CustomerCreate, CustomerUpdate
 
+from crm.modules.customers.schema import CustomerFilter
+from crm.common.pagination import PaginationParams, PaginationResponse
+
 router = APIRouter(prefix='/customers', tags=["Customers"])
 
 
@@ -18,7 +21,11 @@ async def create_customer(new_customer_data: CustomerCreate, db: AsyncSession = 
 
 
 @router.get('', dependencies=[Depends(admin_manager_user_permission)])
-async def get_customers(db: AsyncSession = Depends(get_db)):
+async def get_customers(
+    filter: ...,
+    pagination: Cust,
+    db: AsyncSession = Depends(get_db)
+    ):
     customers = await crud.get_customers(db=db)
     return customers
 
