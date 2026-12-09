@@ -41,7 +41,7 @@ async def test_read_deals(manager_client, auth_client, test_deal, test_customer,
 
     assert response.status_code == 200
     data = response.json()
-    ids = [deal["id"] for deal in data]
+    ids = [deal["id"] for deal in data['items']]
     assert test_deal.id in ids
     assert create_response.json()["id"] in ids
 
