@@ -44,9 +44,9 @@ async def get_users(
 
     query = query.order_by(UserModel.id).offset(pagination.offset).limit(pagination.limit)
     result = await db.execute(query)
-    items = result.scalars().all()
+    users = result.scalars().all()
 
-    return items, total
+    return users, total
 
 
 async def update_user(db: AsyncSession, user_id: int, new_user_data: UserUpdate) -> UserModel | None:
