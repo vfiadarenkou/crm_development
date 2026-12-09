@@ -21,7 +21,7 @@ async def create_user(new_user_data: UserCreate, db: AsyncSession = Depends(get_
     return new_user
 
 
-@router.get('', response_model=list[UserRead], dependencies=[Depends(admin_manager_user_permission)])
+@router.get('', response_model=PaginationResponse[UserRead], dependencies=[Depends(admin_manager_user_permission)])
 async def get_users(
     db: AsyncSession = Depends(get_db),
     pagination: PaginationParams = Depends(),
