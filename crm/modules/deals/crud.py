@@ -2,7 +2,9 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
 
 from crm.modules.deals.models import DealModel
-from crm.modules.deals.schema import DealCreate
+from crm.modules.deals.schema import DealCreate, DealFilter
+
+from crm.common.pagination import PaginationParams, PaginationResponse
 
 
 async def create_deal(new_deal_data: DealCreate, db: AsyncSession) -> DealModel:
@@ -18,7 +20,11 @@ async def get_deal(deal_id: int, db: AsyncSession) -> DealModel | None:
     return deal.scalars().first()
 
 
-async def get_deals(db: AsyncSession) -> list[DealModel]:
+async def get_deals(
+    db: AsyncSession,
+    pagination: PaginationParams,
+    filters: DealFilter
+        ) -> tuple[list[DealModel], int]:
     deals = await db.execute(select(DealModel))
     return deals.scalars().all()
 
