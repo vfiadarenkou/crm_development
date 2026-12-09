@@ -1,4 +1,5 @@
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy import func, select
 from sqlalchemy.future import select
 
 from crm.core.security import get_password_hash
@@ -35,8 +36,17 @@ async def get_users(
         pagination: PaginationParams,
         filters: UserFilter,
         ) -> tuple[list[UserModel], int]:
-    users = await db.execute(select(UserModel))
-    return users.scalars().all()
+
+    query = filters.apply_filters(select(UserModel))
+
+    count_query = select(func.count()).select_from(query.subquery())
+    total = await db.scalar(count_query) or 0
+
+    query = query.order_by(UserModel.id).offset(pagination.offset).limit(pagination.limit)
+    result = await db.execute(query)
+    items = result.scalars().all()
+
+    return items, total
 
 
 async def update_user(db: AsyncSession, user_id: int, new_user_data: UserUpdate) -> UserModel | None:
