@@ -178,4 +178,22 @@ async def manager_client(test_manager_user: dict):
         token = response.json()["access_token"]
         client.headers.update({"Authorization": f"Bearer {token}"})
         yield client
+
+
+@pytest.fixture
+async def five_customers(manager_client):
+    """Creation of 5 Customers for testing pagination and filtering"""
+    customers = []
+    for i in range(5):
+        payload = {
+            "name": f"Pagi {i}",
+            "phone": f"100000{i}",
+            "email": f"pagi{i}@test.com",
+            "website": f"pagi{i}.com",
+            "address": f"Street {i}",
+        }
+        response = await manager_client.post("/customers/create", json=payload)
+        response.raise_for_status()
+        customers.append(response.json())
+    return customers
         
