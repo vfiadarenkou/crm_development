@@ -51,6 +51,10 @@ async def test_read_users(async_client: AsyncClient, auth_client, test_user: dic
     assert user_data2["email"] in emails
     assert all("password" not in user and "hashed_password" not in user for user in data['items'])
 
+    assert data["total"] == 2
+    assert data["limit"] == 10
+    assert data["offset"] == 0
+
 
 @pytest.mark.asyncio
 async def test_read_user(async_client: AsyncClient, auth_client, test_user: dict):
