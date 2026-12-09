@@ -37,9 +37,14 @@ async def get_deals(
     pagination: PaginationParams = Depends()
     ):
     
-    deals = await crud.get_deals(db=db, pagination=pagination, filters=filter)
+    deals, total = await crud.get_deals(db=db, pagination=pagination, filters=filter)
     
-    return deals
+    return {
+        'items': deals,
+        'total': total,
+        'limit': pagination.limit,
+        'offset': pagination.offset
+    }
 
 
 @router.put('/{deal_id}/update', dependencies=[Depends(admin_manager_permission)])
