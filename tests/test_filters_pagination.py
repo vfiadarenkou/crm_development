@@ -7,11 +7,14 @@ async def test_response_structure(auth_client, many_customers):
     response = await auth_client.get("/customers")
     assert response.status_code == 200
 
+    items = response.json()["items"][0]
+
     data = response.json()
+
+    assert set(items) == {"id", "name", "email", "phone", "website", "address"}
     assert set(data) == {"items", "total", "limit", "offset"}
     assert data["limit"] == 10
     assert data["offset"] == 0
-
 
 
 
