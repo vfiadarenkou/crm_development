@@ -129,7 +129,12 @@ async def test_limit_total(auth_client, five_customers):
 
 
 async def test_offset_over_total(auth_client, five_customers):
-    ...
+    response = await auth_client.get("/customers", params={"offset": 1000})
+    data = response.json()
+
+    assert response.status_code == 200
+    assert data["items"] == []
+    assert data["total"] >= len(five_customers)
 
 
 async def test_all_pages_cover_all_items(auth_client, five_customers):
