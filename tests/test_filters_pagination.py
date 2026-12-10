@@ -63,6 +63,19 @@ async def test_filter_no_matches(auth_client, five_customers):
     assert data["total"] == 0
 
 
+@pytest.mark.asyncio
+async def test_filter_with_pagination_total_reflects_filter(auth_client, five_customers):
+    response = await auth_client.get(
+        "/customers", params={"name": "Pagi", "limit": 2}
+    )
+    data = response.json()
+
+    assert len(data["items"]) == 2
+    assert data["total"] == len(five_customers)
+
+
+
+
 #_---------------- Pagination ---------------------
 @pytest.mark.asyncio
 async def test_pagination(auth_client, five_customers):
