@@ -1,6 +1,20 @@
 import pytest
 
 
+# ----------------- Common Response Data ---------------------
+@pytest.mark.asyncio
+async def test_response_structure(auth_client, many_customers):
+    response = await auth_client.get("/customers")
+    assert response.status_code == 200
+
+    data = response.json()
+    assert set(data) == {"items", "total", "limit", "offset"}
+    assert data["limit"] == 10
+    assert data["offset"] == 0
+
+
+
+
 # ----------------- Filters ---------------------
 @pytest.mark.asyncio
 async def test_filter_by_name(auth_client, five_customers):
