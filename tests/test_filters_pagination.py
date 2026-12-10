@@ -17,7 +17,6 @@ async def test_response_structure(auth_client, five_customers):
     assert data["offset"] == 0
 
 
-
 # ----------------- Filters ---------------------
 @pytest.mark.asyncio
 async def test_filter_by_name(auth_client, five_customers):
@@ -104,9 +103,7 @@ async def test_multiple_filters_conflicting_return_empty(auth_client, five_custo
     assert data["total"] == 0
 
 
-
-
-#_---------------- Pagination ---------------------
+#---------------- Pagination ---------------------
 @pytest.mark.asyncio
 async def test_default_limit(auth_client, five_customers):
     response = await auth_client.get("/customers")
@@ -154,4 +151,10 @@ async def test_ordered_by_id(auth_client, five_customers):
 
 
 async def test_last_page_is_partial(auth_client, five_customers):
-    ...
+    response = await auth_client.get(
+        "/customers", params={"name": "Pagi", "limit": 2, "offset": 4}
+    )
+    data = response.json()
+
+    assert len(data["items"]) == 1
+    assert data["items"][0]["id"] == five_customers[4]["id"]
