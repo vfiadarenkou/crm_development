@@ -136,7 +136,14 @@ async def test_offset_over_total(auth_client, five_customers):
 
 
 async def test_all_pages_cover_all_items(auth_client, five_customers):
-    ...
+    collected = []
+    for offset in range(0, len(five_customers), 2):
+        response = await auth_client.get(
+            "/customers", params={"name": "Pagi", "limit": 2, "offset": offset}
+        )
+        collected.extend(c["id"] for c in response.json()["items"])
+
+    assert collected == [c["id"] for c in five_customers]
 
 
 async def test_ordered_by_id(auth_client, five_customers):
