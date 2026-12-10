@@ -3,7 +3,7 @@ import pytest
 
 # ----------------- Common Response Data ---------------------
 @pytest.mark.asyncio
-async def test_response_structure(auth_client, many_customers):
+async def test_response_structure(auth_client, five_customers):
     response = await auth_client.get("/customers")
     assert response.status_code == 200
 
@@ -108,5 +108,25 @@ async def test_multiple_filters_conflicting_return_empty(auth_client, five_custo
 
 #_---------------- Pagination ---------------------
 @pytest.mark.asyncio
-async def test_pagination(auth_client, five_customers):
+async def test_default_limit(auth_client, five_customers):
+    ...
+
+
+async def test_offset_limit(auth_client, five_customers):
+    ...
+
+
+async def test_limit_total(auth_client, five_customers):
+    ...
+
+
+async def test_offset_over_total(auth_client, five_customers):
+    ...
+
+
+async def test_ordered_by_id(auth_client, five_customers):
+    ...
+
+
+async def test_last_page_is_partial(auth_client, five_customers):
     ...
