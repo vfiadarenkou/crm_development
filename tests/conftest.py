@@ -196,4 +196,3 @@ async def five_customers(manager_client):
         response.raise_for_status()
         customers.append(response.json())
     return customers
-        
