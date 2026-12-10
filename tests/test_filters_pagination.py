@@ -109,7 +109,10 @@ async def test_multiple_filters_conflicting_return_empty(auth_client, five_custo
 #_---------------- Pagination ---------------------
 @pytest.mark.asyncio
 async def test_default_limit(auth_client, five_customers):
-    ...
+    response = await auth_client.get("/customers")
+    data = response.json()
+
+    assert len(data["items"]) <= data["limit"]
 
 
 async def test_offset_limit(auth_client, five_customers):
@@ -121,6 +124,10 @@ async def test_limit_total(auth_client, five_customers):
 
 
 async def test_offset_over_total(auth_client, five_customers):
+    ...
+
+
+async def test_all_pages_cover_all_items(auth_client, five_customers):
     ...
 
 
