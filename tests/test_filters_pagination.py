@@ -38,12 +38,13 @@ async def test_without_filters(auth_client, five_customers):
     no_filters = (await auth_client.get("/customers")).json()
     only_pagination = (await auth_client.get("/customers", params={"limit": 10})).json()
 
-    assert no_filters["total"] == 5
+    assert no_filters["total"] == len(five_customers)
+    assert only_pagination["total"] == len(five_customers)
 
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize("field", ["name", "email", "phone", "website", "address"])
-async def test_filter_by_complicated_field(auth_client, five_customers, field): 
+async def test_filter_by_each_field(auth_client, five_customers, field): 
     target = five_customers[1]
     response = await auth_client.get("/customers", params={field: target[field]})
 
@@ -72,6 +73,18 @@ async def test_filter_with_pagination_total_reflects_filter(auth_client, five_cu
 
     assert len(data["items"]) == 2
     assert data["total"] == len(five_customers)
+
+
+@pytest.mark.asyncio
+async def test_multiple_filters_conflicting_return_empty(auth_client, five_customers):
+    response = await auth_client.get(
+        "/customers",
+        params={"email": five_customers[0]["email"], "name": five_customers[1]["name"]},
+    )
+    data = response.json()
+
+    assert data["items"] == []
+    assert data["total"] == 0
 
 
 
