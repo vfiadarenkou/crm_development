@@ -167,3 +167,18 @@ async def test_last_page_is_partial(auth_client, five_customers):
 
     assert len(data["items"]) == 1
     assert data["items"][0]["id"] == five_customers[4]["id"]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("params", [
+    {"limit": 0},
+    {"limit": 101},
+    {"limit": -5},
+    {"offset": -1},
+    {"limit": "abc"},
+    {"offset": "abc"},
+])
+async def test_invalid_pagination_params(auth_client, params):
+    response = await auth_client.get("/customers", params=params)
+
+    assert response.status_code == 422
