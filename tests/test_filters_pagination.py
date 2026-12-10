@@ -116,7 +116,15 @@ async def test_default_limit(auth_client, five_customers):
 
 
 async def test_offset_limit(auth_client, five_customers):
-    ...
+    response = await auth_client.get(
+        "/customers", params={"name": "Pagi", "limit": 2, "offset": 1}
+    )
+    data = response.json()
+
+    expected_ids = [c["id"] for c in five_customers[1:3]]
+    assert [c["id"] for c in data["items"]] == expected_ids
+    assert data["limit"] == 2
+    assert data["offset"] == 1
 
 
 async def test_limit_total(auth_client, five_customers):
