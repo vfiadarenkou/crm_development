@@ -12,8 +12,8 @@ async def test_filter_by_name(auth_client, five_customers):
 
 
 @pytest.mark.asyncio
-async def test_filter_by_exact_name(auth_client, many_customers):
-    target = many_customers[3]
+async def test_filter_by_exact_name(auth_client, five_customers):
+    target = five_customers[3]
     response = await auth_client.get("/customers", params={"name": target["name"]})
     data = response.json()
 
@@ -22,8 +22,8 @@ async def test_filter_by_exact_name(auth_client, many_customers):
 
 
 @pytest.mark.asyncio
-async def test_multiple_filters_combined(auth_client, many_customers):
-    target = many_customers[3]
+async def test_multiple_filters_combined(auth_client, five_customers):
+    target = five_customers[3]
     response = await auth_client.get(
         "/customers", params={"name": "Pagi", "email": target["email"]}
     )
@@ -31,7 +31,15 @@ async def test_multiple_filters_combined(auth_client, many_customers):
 
     assert data["total"] == 1
     assert data["items"][0]["id"] == target["id"]
-    
+
+
+@pytest.mark.asyncio
+async def test_without_filters(auth_client, five_customers):
+    no_filters = (await auth_client.get("/customers")).json()
+    only_pagination = (await auth_client.get("/customers", params={"limit": 10})).json()
+
+    assert no_filters["total"] == only_pagination["total"]
+
 
 #_---------------- Pagination ---------------------
 @pytest.mark.asyncio
