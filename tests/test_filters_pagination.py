@@ -38,7 +38,19 @@ async def test_without_filters(auth_client, five_customers):
     no_filters = (await auth_client.get("/customers")).json()
     only_pagination = (await auth_client.get("/customers", params={"limit": 10})).json()
 
-    assert no_filters["total"] == only_pagination["total"]
+    assert no_filters["total"] == 5
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("field", ["name", "email", "phone", "website", "address"])
+async def test_filter_by_complicated_field(auth_client, five_customer, field)
+    target = five_customer[1]
+    response = await auth_client.get("/customers", params={field: target[field]})
+
+    data = response.json()
+    
+    assert data["total"] == 1
+    assert data["items"][0]["id"] == target["id"]
 
 
 #_---------------- Pagination ---------------------
