@@ -140,7 +140,10 @@ async def test_all_pages_cover_all_items(auth_client, five_customers):
 
 
 async def test_ordered_by_id(auth_client, five_customers):
-    ...
+    response = await auth_client.get("/customers")
+    ids = [c["id"] for c in response.json()["items"]]
+
+    assert ids == sorted(ids)
 
 
 async def test_last_page_is_partial(auth_client, five_customers):
