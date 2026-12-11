@@ -19,7 +19,17 @@ async def test_response_structure_customers(auth_client, five_customers):
 
 @pytest.mark.asyncio
 async def test_response_structure_users(auth_client, five_users):
-    ...
+    response = await auth_client.get("/users")
+    assert response.status_code == 200
+
+    items = response.json()["items"][0]
+
+    data = response.json()
+
+    assert set(items) == {"id", "first_name", "last_name", "role", "department", "email"}
+    assert set(data) == {"items", "total", "limit", "offset"}
+    assert data["limit"] == 10
+    assert data["offset"] == 0
 
 
 @pytest.mark.asyncio
