@@ -3,7 +3,7 @@ import pytest
 
 # ----------------- Common Response Data ---------------------
 @pytest.mark.asyncio
-async def test_response_structure(auth_client, five_customers):
+async def test_response_structure_customers(auth_client, five_customers):
     response = await auth_client.get("/customers")
     assert response.status_code == 200
 
@@ -15,6 +15,16 @@ async def test_response_structure(auth_client, five_customers):
     assert set(data) == {"items", "total", "limit", "offset"}
     assert data["limit"] == 10
     assert data["offset"] == 0
+
+
+@pytest.mark.asyncio
+async def test_response_structure_users(auth_client, five_users):
+    ...
+
+
+@pytest.mark.asyncio
+async def test_response_structure_deals(auth_client, five_deals):
+    ...
 
 
 # ----------------- Filters ---------------------
@@ -182,3 +192,7 @@ async def test_invalid_pagination_params(auth_client, params):
     response = await auth_client.get("/customers", params=params)
 
     assert response.status_code == 422
+
+
+# @pytest.mark.asyncio
+# async def test_filter_by_specfifc_field
