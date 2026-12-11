@@ -232,6 +232,9 @@ async def test_users_list_does_not_expose_password(auth_client, five_users):
         assert not any("hash" in key.lower() for key in user)
     assert PASSWORD not in response.text
 
+
+@pytest.mark.asyncio
+async def test_user_create_response_does_not_expose_password(five_users):
     for user in five_users:
         assert not any("password" in key.lower() for key in user)
         assert not any("hash" in key.lower() for key in user)
