@@ -216,3 +216,12 @@ async def test_invalid_pagination_params(auth_client, params):
 
 # @pytest.mark.asyncio
 # async def test_filter_by_specfifc_field
+
+
+#----------------------------- Secrets ---------------------
+
+PASSWORD = "12345qqQ!"
+
+@pytest.mark.asyncio
+async def test_users_list_does_not_expose_password(auth_client, five_users):
+    ...
