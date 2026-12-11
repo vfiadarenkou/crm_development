@@ -224,4 +224,10 @@ PASSWORD = "12345qqQ!"
 
 @pytest.mark.asyncio
 async def test_users_list_does_not_expose_password(auth_client, five_users):
-    ...
+    response = await auth_client.get("/users", params={"limit": 100})
+    items = response.json()["items"]
+
+    for user in items:
+        assert not any("password" in key.lower() for key in user)
+        assert not any("hash" in key.lower() for key in user)
+    assert PASSWORD not in response.text
