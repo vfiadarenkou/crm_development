@@ -214,10 +214,6 @@ async def test_invalid_pagination_params(auth_client, params):
     assert response.status_code == 422
 
 
-# @pytest.mark.asyncio
-# async def test_filter_by_specfifc_field
-
-
 #----------------------------- Secrets ---------------------
 
 PASSWORD = "12345qqQ!"
@@ -238,3 +234,24 @@ async def test_user_create_response_does_not_expose_password(five_users):
     for user in five_users:
         assert not any("password" in key.lower() for key in user)
         assert not any("hash" in key.lower() for key in user)
+
+
+#----------------------------- Filters of specific model fields ---------------------
+
+@pytest.mark.asyncio
+async def test_users_filter_by_role(auth_client, five_users):
+    ...
+
+
+@pytest.mark.asyncio
+async def test_users_filter_by_department(auth_client, five_users):
+    ...
+
+
+@pytest.mark.asyncio
+async def test_users_filter_role_and_department_combined(auth_client, five_users):
+    ...
+
+
+
+
