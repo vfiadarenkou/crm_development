@@ -13,6 +13,8 @@ from crm.common.enums import UserRole
 from crm.modules.users import crud as user_crud
 from crm.modules.users.schema import UserRoleUpdate
 
+from crm.common.enums import DealStage
+
 
 TEST_BASE_URL = "sqlite+aiosqlite:///:memory:"
 engine_test = create_async_engine(TEST_BASE_URL, echo=False)
@@ -218,5 +220,18 @@ async def five_users(manager_client):
 
 
 @pytest.fixture
-async def five_deals(manager_client):
-    ...
+async def five_deals(manager_client, test_customer, five_users):
+    stages = list(DealStage)
+    deals = []
+    for i in range(5):
+        response = await manager_client.post("/deals/create", json={
+            "name": f"PagiDeal {i}",
+            "customer_id": test_customer.id,
+            "responsible_id": five_users[i % 2]["id"],
+            "price": 1000 * (i + 1),
+            "stage": stages[i % len(stages)].value,
+            "description": f"Description {i}",
+        })
+        response.raise_for_status()
+        deals.append(response.json())
+    return deals
