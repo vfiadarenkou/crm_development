@@ -196,3 +196,13 @@ async def five_customers(manager_client):
         response.raise_for_status()
         customers.append(response.json())
     return customers
+
+
+@pytest.fixture
+async def five_users(manager_client):
+    ...
+
+
+@pytest.fixture
+async def five_deals(manager_client):
+    ...
