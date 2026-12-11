@@ -200,7 +200,21 @@ async def five_customers(manager_client):
 
 @pytest.fixture
 async def five_users(manager_client):
-    ...
+    roles = ["Manager", "User", "Manager", "User", "Manager"]
+    departments = ["Sales", "Finance", "Sales", "Finance", "Sales"]
+    users = []
+    for i in range(5):
+        response = await manager_client.post("/users/create", json={
+            "first_name": f"Pagi{i}",
+            "last_name": f"Tester{i}",
+            "role": roles[i],
+            "department": departments[i],
+            "email": f"pagi_user{i}@example.com",
+            "password": "12345qqQ!",
+        })
+        response.raise_for_status()
+        users.append(response.json())
+    return users
 
 
 @pytest.fixture
