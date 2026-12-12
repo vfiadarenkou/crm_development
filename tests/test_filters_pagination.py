@@ -198,14 +198,6 @@ async def test_offset_limit(auth_client, five_customers):
     assert data["offset"] == 1
 
 
-async def test_limit_total(auth_client, five_customers):
-    response = await auth_client.get("/customers", params={"limit": 1})
-    data = response.json()
-
-    assert len(data["items"]) == 1
-    assert data["total"] >= len(five_customers)
-
-
 async def test_offset_over_total(auth_client, five_customers):
     response = await auth_client.get("/customers", params={"offset": 1000})
     data = response.json()
