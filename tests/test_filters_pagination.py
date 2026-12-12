@@ -347,3 +347,8 @@ async def test_deals_filter_by_price_range(auth_client, five_deals):
     assert all(low <= d["price"] <= high for d in items)
 
 
+@pytest.mark.asyncio
+async def test_deals_filter_invalid_stage(auth_client, five_deals):
+    response = await auth_client.get("/deals", params={"stage": "no_such_stage"})
+
+    assert response.status_code == 422
