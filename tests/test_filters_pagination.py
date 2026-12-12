@@ -41,7 +41,7 @@ async def test_response_structure_deals(auth_client, five_deals):
 
     data = response.json()
 
-    assert set(items) == {"id", "name", "customer_id", "responsible_id", "price", "stage", "description"}
+    assert set(items) == {"id", "name", "customer_id", "responsible_id", "price", "stage", "description", "created_at"}
     assert set(data) == {"items", "total", "limit", "offset"}
     assert data["limit"] == 10
     assert data["offset"] == 0
@@ -251,7 +251,3 @@ async def test_users_filter_by_department(auth_client, five_users):
 @pytest.mark.asyncio
 async def test_users_filter_role_and_department_combined(auth_client, five_users):
     ...
-
-
-
-
