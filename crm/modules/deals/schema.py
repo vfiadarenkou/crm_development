@@ -1,3 +1,4 @@
+import operator
 from pydantic import BaseModel
 from crm.common.enums import DealStage
 
@@ -31,11 +32,12 @@ class DealUpdate(BaseModel):
 
 class DealFilter(BaseModel):
     name: str | None = None
-    customer: int | None = None
-    responsible: int | None = None
+    customer_id: int | None = None
+    responsible_id: int | None = None
     stage: DealStage | None = None
-    price: int | None = None
     description: str | None = None
+    min_price: int | None = None
+    max_price: int | None = None
 
     def apply_filters(self, query):
         str_conditions = {
@@ -48,14 +50,22 @@ class DealFilter(BaseModel):
                 query = query.where(field.ilike(f"%{value}%"))
 
         enum_int_conditions = {
-            DealModel.customer_id: self.customer,
-            DealModel.responsible_id: self.responsible,
-            DealModel.price: self.price,
+            DealModel.customer_id: self.customer_id,
+            DealModel.responsible_id: self.responsible_id,
             DealModel.stage: self.stage,
         }
 
         for field, value in enum_int_conditions.items():
             if value is not None:
                 query = query.where(field == value)
+
+        range_conditions = [
+            (DealModel.price, operator.ge, self.min_price),
+            (DealModel.price, operator.le, self.max_price),
+        ]
+
+        for field, op, value in range_conditions:
+            if value is not None:
+                query = query.where(op(field, value))
 
         return query
