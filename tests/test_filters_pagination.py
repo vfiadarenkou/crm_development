@@ -41,7 +41,7 @@ async def test_response_structure_deals(auth_client, five_deals):
 
     data = response.json()
 
-    assert set(items) == {"id", "name", "customer_id", "responsible_id", "price", "stage", "description"}
+    assert set(items) == {"id", "name", "customer_id", "responsible_id", "price", "stage", "description", "created_at"}
     assert set(data) == {"items", "total", "limit", "offset"}
     assert data["limit"] == 10
     assert data["offset"] == 0
@@ -255,3 +255,47 @@ async def test_users_filter_role_and_department_combined(auth_client, five_users
 
 
 
+
+@pytest.mark.asyncio
+async def test_users_filter_by_role(auth_client, five_users):
+    expected = {u["id"] for u in five_users if u["role"] == "Manager"}
+    others = {u["id"] for u in five_users if u["role"] != "Manager"}
+
+    response = await auth_client.get("/users", params={"role": "Manager", "limit": 100})
+    items = response.json()["items"]
+    returned = {u["id"] for u in items}
+
+    assert expected <= returned
+    assert returned.isdisjoint(others)
+    assert all(u["role"] == "Manager" for u in items)
+
+
+@pytest.mark.asyncio
+async def test_users_filter_by_department(auth_client, five_users):
+    expected = {u["id"] for u in five_users if u["department"] == "Finance"}
+    others = {u["id"] for u in five_users if u["department"] != "Finance"}
+
+    response = await auth_client.get("/users", params={"department": "Finance", "limit": 100})
+    items = response.json()["items"]
+    returned = {u["id"] for u in items}
+
+    assert expected <= returned
+    assert returned.isdisjoint(others)
+    assert all(u["department"] == "Finance" for u in items)
+
+
+@pytest.mark.asyncio
+async def test_users_filter_role_and_department_combined(auth_client, five_users):
+    expected = {
+        u["id"] for u in five_users
+        if u["role"] == "Manager" and u["department"] == "Sales"
+    }
+    others = {u["id"] for u in five_users} - expected
+
+    response = await auth_client.get(
+        "/users", params={"role": "Manager", "department": "Sales", "limit": 100}
+    )
+    returned = {u["id"] for u in response.json()["items"]}
+
+    assert expected <= returned
+    assert returned.isdisjoint(others)
