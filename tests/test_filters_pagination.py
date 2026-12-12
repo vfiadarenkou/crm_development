@@ -316,3 +316,19 @@ async def test_deals_filter_by_stage(auth_client, five_deals):
 
     assert expected <= {d["id"] for d in items}
     assert all(d["stage"] == target for d in items)
+
+
+
+@pytest.mark.asyncio
+async def test_deals_filter_by_responsible_id(auth_client, five_deals):
+    target = five_deals[0]["responsible_id"]
+    expected = {d["id"] for d in five_deals if d["responsible_id"] == target}
+
+    response = await auth_client.get(
+        "/deals", params={"responsible_id": target, "limit": 100}
+    )
+    items = response.json()["items"]
+
+    assert expected <= {d["id"] for d in items}
+    assert all(d["responsible_id"] == target for d in items)
+
