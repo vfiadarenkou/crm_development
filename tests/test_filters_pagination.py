@@ -303,3 +303,16 @@ async def test_users_filter_role_and_department_combined(auth_client, five_users
     assert expected <= returned
     assert returned.isdisjoint(others)
 
+
+#----------------------------- Deals filters ---------------------
+
+@pytest.mark.asyncio
+async def test_deals_filter_by_stage(auth_client, five_deals):
+    target = five_deals[0]["stage"]
+    expected = {d["id"] for d in five_deals if d["stage"] == target}
+
+    response = await auth_client.get("/deals", params={"stage": target, "limit": 100})
+    items = response.json()["items"]
+
+    assert expected <= {d["id"] for d in items}
+    assert all(d["stage"] == target for d in items)
