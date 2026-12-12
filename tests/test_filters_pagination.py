@@ -332,3 +332,18 @@ async def test_deals_filter_by_responsible_id(auth_client, five_deals):
     assert expected <= {d["id"] for d in items}
     assert all(d["responsible_id"] == target for d in items)
 
+
+@pytest.mark.asyncio
+async def test_deals_filter_by_price_range(auth_client, five_deals):
+    low, high = 2000, 4000
+    expected = {d["id"] for d in five_deals if low <= d["price"] <= high}
+
+    response = await auth_client.get(
+        "/deals", params={"min_price": low, "max_price": high, "limit": 100}
+    )
+    items = response.json()["items"]
+
+    assert expected <= {d["id"] for d in items}
+    assert all(low <= d["price"] <= high for d in items)
+
+
