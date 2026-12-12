@@ -240,7 +240,16 @@ async def test_user_create_response_does_not_expose_password(five_users):
 
 @pytest.mark.asyncio
 async def test_users_filter_by_role(auth_client, five_users):
-    ...
+    expected = {u["id"] for u in five_users if u["role"] == "Manager"}
+    others = {u["id"] for u in five_users if u["role"] != "Manager"}
+
+    response = await auth_client.get("/users", params={"role": "Manager", "limit": 100})
+    items = response.json()["items"]
+    returned = {u["id"] for u in items}
+
+    assert expected <= returned
+    assert returned.isdisjoint(others)
+    assert all(u["role"] == "Manager" for u in items)
 
 
 @pytest.mark.asyncio
