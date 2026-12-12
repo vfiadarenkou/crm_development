@@ -134,6 +134,27 @@ async def test_multiple_filters_conflicting_return_empty(auth_client, five_custo
 
 
 #---------------- Pagination ---------------------
+
+
+ENDPOINTS = ["/customers", "/users", "/deals"]
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("url", ENDPOINTS)
+@pytest.mark.parametrize("params", [
+    {"limit": 0},
+    {"limit": 101},
+    {"limit": -5},
+    {"offset": -1},
+    {"limit": "abc"},
+    {"offset": "abc"},
+])
+async def test_invalid_pagination_params(auth_client, url, params):
+    response = await auth_client.get(url, params=params)
+
+    assert response.status_code == 422
+
+
+
 @pytest.mark.asyncio
 async def test_default_limit(auth_client, five_customers):
     response = await auth_client.get("/customers")
