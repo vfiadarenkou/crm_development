@@ -4,7 +4,7 @@ from sqlalchemy import DateTime, ForeignKey, Integer, func
 from sqlalchemy.orm import Mapped, mapped_column
 
 from crm.core.database import Base
-from crm.models.enums import DealStage
+from crm.common.enums import DealStage
 
 
 class DealModel(Base):

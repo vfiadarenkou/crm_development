@@ -40,9 +40,13 @@ async def test_read_customers(manager_client, auth_client, test_customer):
 
     assert response.status_code == 200
     data = response.json()
-    emails = [customer["email"] for customer in data]
+    emails = [customer["email"] for customer in data['items']]
     assert test_customer.email in emails
     assert customer_data2["email"] in emails
+
+    assert data["total"] == 2
+    assert data["limit"] == 10
+    assert data["offset"] == 0
 
 
 @pytest.mark.asyncio

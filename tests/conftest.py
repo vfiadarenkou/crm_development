@@ -9,9 +9,11 @@ from crm.modules.deals import crud as deal_crud
 from crm.modules.deals.schema import DealCreate
 from main import app as application
 
-from crm.models.enums import UserRole
+from crm.common.enums import UserRole
 from crm.modules.users import crud as user_crud
 from crm.modules.users.schema import UserRoleUpdate
+
+from crm.common.enums import DealStage
 
 
 TEST_BASE_URL = "sqlite+aiosqlite:///:memory:"
@@ -178,4 +180,58 @@ async def manager_client(test_manager_user: dict):
         token = response.json()["access_token"]
         client.headers.update({"Authorization": f"Bearer {token}"})
         yield client
-        
+
+
+@pytest.fixture
+async def five_customers(manager_client):
+    """Creation of 5 Customers for testing pagination and filtering"""
+    customers = []
+    for i in range(5):
+        payload = {
+            "name": f"Pagi {i}",
+            "phone": f"100000{i}",
+            "email": f"pagi{i}@test.com",
+            "website": f"pagi{i}.com",
+            "address": f"Street {i}",
+        }
+        response = await manager_client.post("/customers/create", json=payload)
+        response.raise_for_status()
+        customers.append(response.json())
+    return customers
+
+
+@pytest.fixture
+async def five_users(manager_client):
+    roles = ["Manager", "User", "Manager", "User", "Manager"]
+    departments = ["Sales", "Finance", "Sales", "Finance", "Sales"]
+    users = []
+    for i in range(5):
+        response = await manager_client.post("/users/create", json={
+            "first_name": f"Pagi{i}",
+            "last_name": f"Tester{i}",
+            "role": roles[i],
+            "department": departments[i],
+            "email": f"pagi_user{i}@example.com",
+            "password": "12345qqQ!",
+        })
+        response.raise_for_status()
+        users.append(response.json())
+    return users
+
+
+@pytest.fixture
+async def five_deals(manager_client, test_customer, five_users):
+    stages = list(DealStage)
+    deals = []
+    for i in range(5):
+        response = await manager_client.post("/deals/create", json={
+            "name": f"PagiDeal {i}",
+            "customer_id": test_customer.id,
+            "responsible_id": five_users[i % 2]["id"],
+            "price": 1000 * (i + 1),
+            "stage": stages[i % len(stages)].value,
+            "description": f"Description {i}",
+        })
+        response.raise_for_status()
+        deals.append(response.json())
+    return deals

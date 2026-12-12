@@ -1,9 +1,12 @@
+from sqlalchemy import func, select
+
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
 
 from .models import CustomerModel
-from .schema import CustomerCreate, CustomerUpdate
+from .schema import CustomerCreate, CustomerUpdate, CustomerFilter
 
+from crm.common.pagination import PaginationParams, PaginationResponse
 
 async def create_customer(db: AsyncSession, new_customer_data: CustomerCreate) -> CustomerModel | None:
     db_new_customer = CustomerModel(**new_customer_data.model_dump())
@@ -18,9 +21,22 @@ async def get_customer(db: AsyncSession, customer_id: int) -> CustomerModel | No
     return customer.scalars().first()
 
 
-async def get_customers(db: AsyncSession) -> list[CustomerModel]:
-    customer = await db.execute(select(CustomerModel))
-    return customer.scalars().all()
+async def get_customers(
+        db: AsyncSession,
+        pagination: PaginationParams,
+        filters: CustomerFilter
+        ) -> tuple[list[CustomerModel], int]:
+
+    query = filters.apply_filters(select(CustomerModel))
+
+    count_query = select(func.count()).select_from(query.subquery())
+    total = await db.scalar(count_query) or 0
+
+    query = query.order_by(CustomerModel.id).offset(pagination.offset).limit(pagination.limit)
+    result = await db.execute(query)
+    customers = result.scalars().all()
+
+    return customers, total
 
 
 async def update_customer(db: AsyncSession, customer_id: int, new_customer_data: CustomerUpdate) -> CustomerModel | None:

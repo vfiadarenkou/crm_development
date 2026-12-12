@@ -1,4 +1,5 @@
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, EmailStr, ConfigDict
+from crm.modules.customers.models import CustomerModel
 
 
 class CustomerBase(BaseModel):
@@ -14,7 +15,8 @@ class CustomerCreate(CustomerBase):
 
 
 class CustomerRead(CustomerBase):
-    pass
+    id: int
+    model_config = ConfigDict(from_attributes=True)
 
 
 class CustomerUpdate(BaseModel):
@@ -23,3 +25,25 @@ class CustomerUpdate(BaseModel):
     email : EmailStr | None = None
     website : str | None = None
     address : str | None = None
+
+
+class CustomerFilter(BaseModel):
+    name: str | None = None
+    phone: str | None = None
+    email: str | None = None
+    website: str | None = None
+    address: str | None = None
+
+    def apply_filters(self, query):
+        conditions = {
+            CustomerModel.name: self.name,
+            CustomerModel.phone: self.phone,
+            CustomerModel.email: self.email,
+            CustomerModel.website: self.website,
+            CustomerModel.address: self.address,
+        }
+
+        for field, value in conditions.items():
+            if value is not None:
+                query = query.where(field.ilike(f"%{value}%"))
+        return query

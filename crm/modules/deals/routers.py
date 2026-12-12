@@ -6,7 +6,8 @@ from crm.core.security import get_current_user
 from crm.core.permissions import admin_manager_permission, admin_manager_user_permission
 from crm.modules.deals import crud
 
-from .schema import DealCreate, DealUpdate
+from .schema import DealCreate, DealUpdate, DealFilter
+from crm.common.pagination import PaginationParams, PaginationResponse
 
 router = APIRouter(prefix='/deals', tags=["Deals"])
 
@@ -30,9 +31,20 @@ async def get_deal(deal_id: int, db: AsyncSession = Depends(get_db)):
 
 
 @router.get('', dependencies=[Depends(admin_manager_user_permission)])
-async def get_deals(db: AsyncSession = Depends(get_db)):
-    deals = await crud.get_deals(db=db)
-    return deals
+async def get_deals(
+    db: AsyncSession = Depends(get_db),
+    filter: DealFilter = Depends(),
+    pagination: PaginationParams = Depends()
+    ):
+    
+    deals, total = await crud.get_deals(db=db, pagination=pagination, filters=filter)
+    
+    return {
+        'items': deals,
+        'total': total,
+        'limit': pagination.limit,
+        'offset': pagination.offset
+    }
 
 
 @router.put('/{deal_id}/update', dependencies=[Depends(admin_manager_permission)])

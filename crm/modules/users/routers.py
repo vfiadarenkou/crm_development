@@ -3,11 +3,14 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from crm.core.database import get_db
 from crm.core.permissions import admin_manager_user_permission, admin_permission
-from crm.models.enums import UserRole
+from crm.common.enums import UserRole
 from crm.modules.users import crud
 
 from .models import UserModel
 from .schema import UserCreate, UserRead, UserUpdate, UserRoleUpdate
+
+from crm.modules.users.schema import UserFilter
+from crm.common.pagination import PaginationParams, PaginationResponse
 
 router = APIRouter(prefix='/users', tags=["Users"])
 
@@ -18,10 +21,19 @@ async def create_user(new_user_data: UserCreate, db: AsyncSession = Depends(get_
     return new_user
 
 
-@router.get('', response_model=list[UserRead], dependencies=[Depends(admin_manager_user_permission)])
-async def get_users(db: AsyncSession = Depends(get_db)):
-    users = await crud.get_users(db=db)
-    return users
+@router.get('', response_model=PaginationResponse[UserRead], dependencies=[Depends(admin_manager_user_permission)])
+async def get_users(
+    db: AsyncSession = Depends(get_db),
+    pagination: PaginationParams = Depends(),
+    filters: UserFilter = Depends()
+):
+    users, total = await crud.get_users(db=db, pagination=pagination, filters=filters)
+    return {
+        'items': users,
+        'total': total,
+        'limit': pagination.limit,
+        'offset': pagination.offset
+    }
 
 
 @router.get('/{user_id}', response_model=UserRead, dependencies=[Depends(admin_manager_user_permission)])

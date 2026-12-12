@@ -1,5 +1,9 @@
 from pydantic import BaseModel, ConfigDict, EmailStr
-from crm.models.enums import UserRole, Department
+from crm.common.enums import UserRole, Department
+
+from crm.modules.users.models import UserModel
+
+from crm.common.enums import UserRole, Department
 
 
 class UserBase(BaseModel):
@@ -33,3 +37,34 @@ class UserUpdate(BaseModel):
 
 class UserRoleUpdate(BaseModel):
     role: UserRole
+
+
+
+class UserFilter(BaseModel):
+    first_name: str | None = None
+    last_name: str | None = None
+    role: UserRole | None = None
+    department: Department | None = None
+    email: str | None = None
+
+    def apply_filters(self, query):
+
+        enum_conditions = {
+            UserModel.role: self.role,
+            UserModel.department: self.department,
+        }
+
+        for field, value in enum_conditions.items():
+            if value is not None:
+                query = query.where(field == value)
+
+        str_conditions = {
+            UserModel.first_name: self.first_name,
+            UserModel.last_name: self.last_name,
+            UserModel.email: self.email
+        }
+
+        for field, value in str_conditions.items():
+            if value is not None:
+                query = query.where(field.ilike(f"%{value}%"))
+        return query
