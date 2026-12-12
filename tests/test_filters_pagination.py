@@ -352,3 +352,12 @@ async def test_deals_filter_invalid_stage(auth_client, five_deals):
     response = await auth_client.get("/deals", params={"stage": "no_such_stage"})
 
     assert response.status_code == 422
+
+
+@pytest.mark.asyncio
+async def test_deals_filter_no_matches(auth_client, five_deals):
+    response = await auth_client.get("/deals", params={"customer_id": 999999})
+    data = response.json()
+
+    assert data["items"] == []
+    assert data["total"] == 0
