@@ -254,7 +254,16 @@ async def test_users_filter_by_role(auth_client, five_users):
 
 @pytest.mark.asyncio
 async def test_users_filter_by_department(auth_client, five_users):
-    ...
+    expected = {u["id"] for u in five_users if u["department"] == "Finance"}
+    others = {u["id"] for u in five_users if u["department"] != "Finance"}
+
+    response = await auth_client.get("/users", params={"department": "Finance", "limit": 100})
+    items = response.json()["items"]
+    returned = {u["id"] for u in items}
+
+    assert expected <= returned
+    assert returned.isdisjoint(others)
+    assert all(u["department"] == "Finance" for u in items)
 
 
 @pytest.mark.asyncio
