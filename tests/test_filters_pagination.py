@@ -167,6 +167,16 @@ async def test_limit_and_offset_consistent(
     assert page["offset"] == 1
 
 
+@pytest.mark.asyncio
+@pytest.mark.parametrize("url", ENDPOINTS)
+async def test_total_not_affected_by_limit(
+    auth_client, url, five_customers, five_users, five_deals
+):
+    data = (await auth_client.get(url, params={"limit": 1})).json()
+
+    assert len(data["items"]) == 1
+    assert data["total"] >= 5
+
 
 @pytest.mark.asyncio
 async def test_default_limit(auth_client, five_customers):
