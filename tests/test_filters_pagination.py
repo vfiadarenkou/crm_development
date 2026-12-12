@@ -154,6 +154,19 @@ async def test_invalid_pagination_params(auth_client, url, params):
     assert response.status_code == 422
 
 
+@pytest.mark.asyncio
+@pytest.mark.parametrize("url", ENDPOINTS)
+async def test_limit_and_offset_consistent(
+    auth_client, url, five_customers, five_users, five_deals
+):
+    full = (await auth_client.get(url, params={"limit": 100})).json()["items"]
+    page = (await auth_client.get(url, params={"limit": 2, "offset": 1})).json()
+
+    assert [x["id"] for x in page["items"]] == [x["id"] for x in full[1:3]]
+    assert page["limit"] == 2
+    assert page["offset"] == 1
+
+
 
 @pytest.mark.asyncio
 async def test_default_limit(auth_client, five_customers):
