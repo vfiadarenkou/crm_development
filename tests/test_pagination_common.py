@@ -1,0 +1,208 @@
+
+"""
+Common pagination and filtering mechanics.
+
+Covered in detail on Customers, as the simplest model.
+For Users and Deals, this file only contains checks that are identical
+across all endpoints (parametrized by ENDPOINTS). Field-specific tests
+live in test_users_filters.py and test_deals_filters.py.
+"""
+
+
+import pytest
+
+# ---------------- Common (all endpoints) ---------------------
+
+
+ENDPOINTS = ["/customers", "/users", "/deals"]
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("url", ENDPOINTS)
+@pytest.mark.parametrize("params", [
+    {"limit": 0},
+    {"limit": 101},
+    {"limit": -5},
+    {"offset": -1},
+    {"limit": "abc"},
+    {"offset": "abc"},
+])
+async def test_invalid_pagination_params(auth_client, url, params):
+    response = await auth_client.get(url, params=params)
+
+    assert response.status_code == 422
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("url", ENDPOINTS)
+async def test_limit_and_offset_consistent(
+    auth_client, url, five_customers, five_users, five_deals
+):
+    full = (await auth_client.get(url, params={"limit": 100})).json()["items"]
+    page = (await auth_client.get(url, params={"limit": 2, "offset": 1})).json()
+
+    assert [x["id"] for x in page["items"]] == [x["id"] for x in full[1:3]]
+    assert page["limit"] == 2
+    assert page["offset"] == 1
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("url", ENDPOINTS)
+async def test_total_not_affected_by_limit(
+    auth_client, url, five_customers, five_users, five_deals
+):
+    data = (await auth_client.get(url, params={"limit": 1})).json()
+
+    assert len(data["items"]) == 1
+    assert data["total"] >= 5
+
+
+# ---------------- Customers (reference model) ---------------------
+
+
+@pytest.mark.asyncio
+async def test_response_structure_customers(auth_client, five_customers):
+    response = await auth_client.get("/customers")
+    assert response.status_code == 200
+
+    items = response.json()["items"][0]
+
+    data = response.json()
+
+    assert set(items) == {"id", "name", "email", "phone", "website", "address"}
+    assert set(data) == {"items", "total", "limit", "offset"}
+    assert data["limit"] == 10
+    assert data["offset"] == 0
+
+
+@pytest.mark.asyncio
+async def test_filter_by_name(auth_client, five_customers):
+    response = await auth_client.get("/customers", params={"name": "pAgI"})
+    data = response.json()
+
+    assert data["total"] == len(five_customers)
+    assert all("pagi" in c["name"].lower() for c in data["items"])
+
+
+@pytest.mark.asyncio
+async def test_filter_by_exact_name(auth_client, five_customers):
+    target = five_customers[3]
+    response = await auth_client.get("/customers", params={"name": target["name"]})
+    data = response.json()
+
+    assert data["total"] == 1
+    assert data["items"][0]["id"] == target["id"]
+
+
+@pytest.mark.asyncio
+async def test_multiple_filters_combined(auth_client, five_customers):
+    target = five_customers[3]
+    response = await auth_client.get(
+        "/customers", params={"name": "Pagi", "email": target["email"]}
+    )
+    data = response.json()
+
+    assert data["total"] == 1
+    assert data["items"][0]["id"] == target["id"]
+
+
+@pytest.mark.asyncio
+async def test_without_filters(auth_client, five_customers):
+    no_filters = (await auth_client.get("/customers")).json()
+    only_pagination = (await auth_client.get("/customers", params={"limit": 10})).json()
+
+    assert no_filters["total"] == len(five_customers)
+    assert only_pagination["total"] == len(five_customers)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("field", ["name", "email", "phone", "website", "address"])
+async def test_filter_by_each_field(auth_client, five_customers, field): 
+    target = five_customers[1]
+    response = await auth_client.get("/customers", params={field: target[field]})
+
+    data = response.json()
+    
+    assert data["total"] == 1
+    assert data["items"][0]["id"] == target["id"]
+
+
+@pytest.mark.asyncio
+async def test_filter_no_matches(auth_client, five_customers):
+    response = await auth_client.get("/customers", params={"name": "no_such_name_xyz"})
+    data = response.json()
+
+    assert response.status_code == 200
+    assert data["items"] == []
+    assert data["total"] == 0
+
+
+@pytest.mark.asyncio
+async def test_filter_with_pagination_total_reflects_filter(auth_client, five_customers):
+    response = await auth_client.get(
+        "/customers", params={"name": "Pagi", "limit": 2}
+    )
+    data = response.json()
+
+    assert len(data["items"]) == 2
+    assert data["total"] == len(five_customers)
+
+
+@pytest.mark.asyncio
+async def test_multiple_filters_conflicting_return_empty(auth_client, five_customers):
+    response = await auth_client.get(
+        "/customers",
+        params={"email": five_customers[0]["email"], "name": five_customers[1]["name"]},
+    )
+    data = response.json()
+
+    assert data["items"] == []
+    assert data["total"] == 0
+
+
+async def test_offset_limit(auth_client, five_customers):
+    response = await auth_client.get(
+        "/customers", params={"name": "Pagi", "limit": 2, "offset": 1}
+    )
+    data = response.json()
+
+    expected_ids = [c["id"] for c in five_customers[1:3]]
+    assert [c["id"] for c in data["items"]] == expected_ids
+    assert data["limit"] == 2
+    assert data["offset"] == 1
+
+
+async def test_offset_over_total(auth_client, five_customers):
+    response = await auth_client.get("/customers", params={"offset": 1000})
+    data = response.json()
+
+    assert response.status_code == 200
+    assert data["items"] == []
+    assert data["total"] >= len(five_customers)
+
+
+async def test_all_pages_cover_all_items(auth_client, five_customers):
+    collected = []
+    for offset in range(0, len(five_customers), 2):
+        response = await auth_client.get(
+            "/customers", params={"name": "Pagi", "limit": 2, "offset": offset}
+        )
+        collected.extend(c["id"] for c in response.json()["items"])
+
+    assert collected == [c["id"] for c in five_customers]
+
+
+async def test_ordered_by_id(auth_client, five_customers):
+    response = await auth_client.get("/customers")
+    ids = [c["id"] for c in response.json()["items"]]
+
+    assert ids == sorted(ids)
+
+
+async def test_last_page_is_partial(auth_client, five_customers):
+    response = await auth_client.get(
+        "/customers", params={"name": "Pagi", "limit": 2, "offset": 4}
+    )
+    data = response.json()
+
+    assert len(data["items"]) == 1
+    assert data["items"][0]["id"] == five_customers[4]["id"]
