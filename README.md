@@ -12,3 +12,8 @@ A modern, asynchronous, and lightweight Customer Relationship Management (CRM) s
 - **Authentication & Security:** JWT (JSON Web Tokens), OAuth2, Bcrypt hashing
 - **Testing:** Pytest, HTTPX, aiosqlite (isolated in-memory DB for tests)
 - **Package Manager:** [uv](https://github.com/astral-sh/uv)
+
+## 📄 Pagination & Filtering
+
+All list endpoints (`/clients`, `/users`, `/deals`) support offset pagination and flexible filtering. Filters are applied **before** pagination, so `total` always reflects the filtered dataset.
+
