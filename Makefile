@@ -31,3 +31,8 @@ dc-down:
 dc-build:
 	docker compose up -d --build
 
+dc-ps:
+	docker compose ps
+
+dc-logs:
+	docker compose logs -f api
