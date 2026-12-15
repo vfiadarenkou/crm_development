@@ -36,3 +36,12 @@ dc-ps:
 
 dc-logs:
 	docker compose logs -f api
+
+dc-shell:
+	docker compose exec api bash
+
+dc-admin:
+	docker compose run --rm api python -m crm.scripts.create_admin
+
+dc-migrate:
+	docker compose run --rm api alembic upgrade head	
