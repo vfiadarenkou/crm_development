@@ -18,3 +18,7 @@ db-migrate:
 
 db-connect:
 	psql -U postgres -d crm_db -h localhost
+
+
+.PHONY: dc-up dc-down dc-build dc-ps dc-logs dc-shell dc-admin dc-migrate
+
