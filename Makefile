@@ -22,3 +22,5 @@ db-connect:
 
 .PHONY: dc-up dc-down dc-build dc-ps dc-logs dc-shell dc-admin dc-migrate
 
+dc-up:
+	docker compose up -d
