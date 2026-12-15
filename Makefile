@@ -24,3 +24,10 @@ db-connect:
 
 dc-up:
 	docker compose up -d
+
+dc-down:
+	docker compose down
+
+dc-build:
+	docker compose up -d --build
+
