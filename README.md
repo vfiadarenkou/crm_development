@@ -11,4 +11,3 @@ A modern, asynchronous, and lightweight Customer Relationship Management (CRM) s
 - **Data Validation:** Pydantic V2
 - **Authentication & Security:** JWT (JSON Web Tokens), OAuth2, Bcrypt hashing
 - **Testing:** Pytest, HTTPX, aiosqlite (isolated in-memory DB for tests)
-- **Package Manager:** [uv](https://github.com/astral-sh/uv)
