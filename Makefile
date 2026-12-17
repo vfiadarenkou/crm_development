@@ -18,3 +18,30 @@ db-migrate:
 
 db-connect:
 	psql -U postgres -d crm_db -h localhost
+
+
+.PHONY: dc-up dc-down dc-build dc-ps dc-logs dc-shell dc-admin dc-migrate
+
+dc-up:
+	docker compose up -d
+
+dc-down:
+	docker compose down
+
+dc-build:
+	docker compose up -d --build
+
+dc-ps:
+	docker compose ps
+
+dc-logs:
+	docker compose logs -f api
+
+dc-shell:
+	docker compose exec api bash
+
+dc-admin:
+	uv run python -m crm.scripts.create_admin
+
+dc-migrate:
+	docker compose run --rm api alembic upgrade head	

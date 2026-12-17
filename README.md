@@ -10,6 +10,9 @@ A modern, asynchronous, and lightweight Customer Relationship Management (CRM) s
 - **Database Migrations:** Alembic
 - **Data Validation:** Pydantic V2
 - **Authentication & Security:** JWT (JSON Web Tokens), OAuth2, Bcrypt hashing
+<!-- <<<<<<< feature/docker -->
+- **Testing:** Pytest, HTTPX, aiosqlite (isolated in-memory DB for tests)
+=======
 - **Testing:** Pytest, HTTPX, aiosqlite (isolated in-memory DB for tests)
 - **Package Manager:** [uv](https://github.com/astral-sh/uv)
 
@@ -17,3 +20,4 @@ A modern, asynchronous, and lightweight Customer Relationship Management (CRM) s
 
 All list endpoints (`/clients`, `/users`, `/deals`) support offset pagination and flexible filtering. Filters are applied **before** pagination, so `total` always reflects the filtered dataset.
 
+>>>>>>> main
