@@ -37,6 +37,12 @@ services:
       migrate:
         condition: service_completed_successfully
     restart: unless-stopped
-    
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+
 volumes:
   pgdata:
