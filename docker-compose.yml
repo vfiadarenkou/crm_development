@@ -12,6 +12,7 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+    restart: unless-stopped
 
   migrate:
     build: .
@@ -35,6 +36,7 @@ services:
         condition: service_healthy
       migrate:
         condition: service_completed_successfully
-
+    restart: unless-stopped
+    
 volumes:
   pgdata:
