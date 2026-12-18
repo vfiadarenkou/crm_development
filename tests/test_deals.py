@@ -34,7 +34,7 @@ async def test_read_deals(manager_client, auth_client, test_deal, test_customer,
         "description": "Test desc for deal2",
     }
 
-    create_response = await manager_client.post('/deals/create', json=deal_data2)
+    create_response = await manager_client.post('/deals', json=deal_data2)
     assert create_response.status_code in (200, 201)
 
     response = await auth_client.get("/deals")
@@ -74,7 +74,7 @@ async def test_update_deal(manager_client, test_deal):
         "description": "Updated desc for deal",
     }
 
-    response = await manager_client.patch(f"/deals/{deal_id}/update", json=update_data)
+    response = await manager_client.patch(f"/deals/{deal_id}", json=update_data)
 
     assert response.status_code == 200
 
