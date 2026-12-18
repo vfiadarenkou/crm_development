@@ -28,7 +28,7 @@ import pytest
         ("GET", "/deals/99999", None),
         (
             "PATCH",
-            "/deals/99999/update",
+            "/deals/99999",
             {
                 "name": "Ghost Deal",
                 "customer_id": 1,
@@ -38,7 +38,7 @@ import pytest
                 "description": "Ghost",
             },
         ),
-        ("DELETE", "/deals/99999/delete", None),
+        ("DELETE", "/deals/99999", None),
     ],)
 async def test_entity_not_found(admin_client, method: str, url: str, object_data: dict | None):
     response = await admin_client.request(method=method, url=url, json=object_data)
