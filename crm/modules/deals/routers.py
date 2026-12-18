@@ -47,7 +47,7 @@ async def get_deals(
     }
 
 
-@router.put('/{deal_id}/update', dependencies=[Depends(admin_manager_permission)])
+@router.patch('/{deal_id}/update', dependencies=[Depends(admin_manager_permission)])
 async def update_deal(new_deal_data: DealUpdate, deal_id: int, db: AsyncSession = Depends(get_db)):
     deal = await crud.update_deal(new_deal_data=new_deal_data, deal_id=deal_id, db=db)
 
