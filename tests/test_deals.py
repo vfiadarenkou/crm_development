@@ -15,7 +15,7 @@ async def test_create_deal(manager_client, test_user, test_customer):
         "description": "Test desc for deal",
     }
 
-    response = await manager_client.post('/deals/create', json=deal_data)
+    response = await manager_client.post('/deals', json=deal_data)
 
     assert response.status_code == 200
     data = response.json()
