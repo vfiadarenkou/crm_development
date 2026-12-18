@@ -44,7 +44,7 @@ import pytest
             },
         ),
         (
-            "PUT",
+            "PATCH",
             "/deals/1/update",
             {
                 "name": "Upd Deal",
