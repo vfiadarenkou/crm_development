@@ -12,7 +12,7 @@ from crm.common.pagination import PaginationParams, PaginationResponse
 router = APIRouter(prefix='/deals', tags=["Deals"])
 
 
-@router.post('/create', dependencies=[Depends(admin_manager_permission)])
+@router.post('', dependencies=[Depends(admin_manager_permission)])
 async def create_deal(new_deal_data: DealCreate, db: AsyncSession = Depends(get_db)):
     new_deal = await crud.create_deal(new_deal_data=new_deal_data, db=db)
     return new_deal
