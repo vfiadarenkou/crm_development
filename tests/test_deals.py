@@ -74,7 +74,7 @@ async def test_update_deal(manager_client, test_deal):
         "description": "Updated desc for deal",
     }
 
-    response = await manager_client.put(f"/deals/{deal_id}/update", json=update_data)
+    response = await manager_client.patch(f"/deals/{deal_id}/update", json=update_data)
 
     assert response.status_code == 200
 
