@@ -91,7 +91,7 @@ async def test_update_deal(manager_client, test_deal):
 async def test_delete_deal(db_session: AsyncSession, manager_client, test_deal):
     deal_id = test_deal.id
 
-    response = await manager_client.delete(f'/deals/{deal_id}/delete')
+    response = await manager_client.delete(f'/deals/{deal_id}')
 
     assert response.status_code in (200, 204)
 
