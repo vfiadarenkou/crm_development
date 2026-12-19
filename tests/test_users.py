@@ -17,7 +17,7 @@ async def test_create_user(async_client: AsyncClient):
         "password": "12345qqQ!"
     }
 
-    response = await async_client.post("/users/create", json=user_data)
+    response = await async_client.post("/users", json=user_data)
     
     assert response.status_code == 200
     data = response.json()
@@ -39,7 +39,7 @@ async def test_read_users(async_client: AsyncClient, auth_client, test_user: dic
         "password": "12345qqQ!"
     }
 
-    create_response = await auth_client.post("/users/create", json=user_data2)
+    create_response = await auth_client.post("/users", json=user_data2)
     assert create_response.status_code in (200, 201)
 
     response = await auth_client.get("/users")

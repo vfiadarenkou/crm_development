@@ -65,7 +65,7 @@ async def test_user(async_client: AsyncClient):
         "email": "user@example.com",
         "password": "12345qqQ!",
     }
-    response = await async_client.post("/users/create", json=user_data)
+    response = await async_client.post("/users", json=user_data)
     user = response.json()
     user["password"] = "12345qqQ!"
     return user
@@ -119,7 +119,7 @@ async def test_admin_user(async_client: AsyncClient, db_session: AsyncSession):
         "email": "admin_user@example.com",
         "password": "12345qqQ!",
     }
-    response = await async_client.post("/users/create", json=user_data)
+    response = await async_client.post("/users", json=user_data)
     user = response.json()
 
     await user_crud.update_user(
@@ -141,7 +141,7 @@ async def test_manager_user(async_client: AsyncClient, db_session: AsyncSession)
         "email": "manager_user@example.com",
         "password": "12345qqQ!",
     }
-    response = await async_client.post("/users/create", json=user_data)
+    response = await async_client.post("/users", json=user_data)
     user = response.json()
     
     await user_crud.update_user(
@@ -206,7 +206,7 @@ async def five_users(manager_client):
     departments = ["Sales", "Finance", "Sales", "Finance", "Sales"]
     users = []
     for i in range(5):
-        response = await manager_client.post("/users/create", json={
+        response = await manager_client.post("/users", json={
             "first_name": f"Pagi{i}",
             "last_name": f"Tester{i}",
             "role": roles[i],
