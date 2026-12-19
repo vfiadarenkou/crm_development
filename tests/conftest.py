@@ -194,7 +194,7 @@ async def five_customers(manager_client):
             "website": f"pagi{i}.com",
             "address": f"Street {i}",
         }
-        response = await manager_client.post("/customers/create", json=payload)
+        response = await manager_client.post("/customers", json=payload)
         response.raise_for_status()
         customers.append(response.json())
     return customers

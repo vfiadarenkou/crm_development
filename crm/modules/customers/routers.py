@@ -14,7 +14,7 @@ from crm.common.pagination import PaginationParams, PaginationResponse
 router = APIRouter(prefix='/customers', tags=["Customers"])
 
 
-@router.post('/create', dependencies=[Depends(admin_manager_permission)])
+@router.post('', dependencies=[Depends(admin_manager_permission)])
 async def create_customer(new_customer_data: CustomerCreate, db: AsyncSession = Depends(get_db)):
     new_customer = await crud.create_customer(db=db, new_customer_data=new_customer_data)
     return new_customer

@@ -15,7 +15,7 @@ async def test_create_customer(manager_client):
         'address': "Test St., Test State",
     }
 
-    response = await manager_client.post('/customers/create', json=customer_data)
+    response = await manager_client.post('/customers', json=customer_data)
 
     assert response.status_code == 200
     data = response.json()
@@ -33,7 +33,7 @@ async def test_read_customers(manager_client, auth_client, test_customer):
         'address': "Test St., Test State2",
     }
 
-    create_response = await manager_client.post("/customers/create", json=customer_data2)
+    create_response = await manager_client.post("/customers", json=customer_data2)
     assert create_response.status_code in (200, 201)
 
     response = await auth_client.get("/customers")

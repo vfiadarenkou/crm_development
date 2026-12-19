@@ -8,7 +8,7 @@ import pytest
         # User can't CREATE, UPDATE, DELETE Customer
         (
             "POST",
-            "/customers/create",
+            "/customers",
             {
                 "name": "Forbidden LLC",
                 "phone": "123",
