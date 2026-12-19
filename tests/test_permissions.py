@@ -88,7 +88,7 @@ async def test_user_can_modify_self(auth_client, test_user):
     assert upd_res.status_code == 200
     assert upd_res.json()["first_name"] == "SelfUpdated"
 
-    del_res = await auth_client.delete(f"/users/{own_id}/delete")
+    del_res = await auth_client.delete(f"/users/{own_id}")
     assert del_res.status_code == 200
 
 
@@ -100,7 +100,7 @@ async def test_admin_can_modify_other_user(admin_client, test_user):
     assert upd_res.status_code == 200
     assert upd_res.json()["first_name"] == "AdminUpdated"
 
-    del_res = await admin_client.delete(f"/users/{user_id}/delete")
+    del_res = await admin_client.delete(f"/users/{user_id}")
     assert del_res.status_code == 200
 
 
@@ -109,7 +109,7 @@ async def test_user_cannot_modify_other_user(auth_client, test_admin_user):
     other_id = test_admin_user["id"]
 
     upd_res = await auth_client.put(f"/users/{other_id}", json={"first_name": "Hacked"})
-    del_res = await auth_client.delete(f"/users/{other_id}/delete")
+    del_res = await auth_client.delete(f"/users/{other_id}")
 
     assert upd_res.status_code == 403
     assert del_res.status_code == 403
@@ -120,7 +120,7 @@ async def test_manager_cannot_modify_other_user(manager_client, test_admin_user)
     other_id = test_admin_user["id"]
 
     upd_res = await manager_client.put(f"/users/{other_id}", json={"first_name": "Hacked"})
-    del_res = await manager_client.delete(f"/users/{other_id}/delete")
+    del_res = await manager_client.delete(f"/users/{other_id}")
 
     assert upd_res.status_code == 403
     assert del_res.status_code == 403

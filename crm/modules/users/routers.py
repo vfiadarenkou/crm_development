@@ -71,7 +71,7 @@ async def update_user(
         )
 
 
-@router.delete('/{user_id}/delete')
+@router.delete('/{user_id}')
 async def delete_user(
     user_id: int,
     db: AsyncSession = Depends(get_db),

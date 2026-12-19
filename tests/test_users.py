@@ -94,7 +94,7 @@ async def test_update_user(auth_client: AsyncClient, test_user: dict):
 async def test_delete_user(auth_client, test_user: dict, db_session: AsyncSession):
     user_id = test_user['id']
 
-    response = await auth_client.delete(f"/users/{user_id}/delete")
+    response = await auth_client.delete(f"/users/{user_id}")
 
     assert response.status_code in (200, 204)
 
