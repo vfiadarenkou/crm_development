@@ -48,7 +48,7 @@ async def get_user(user_id: int, db: AsyncSession = Depends(get_db)):
         )
 
 
-@router.put('/{user_id}/update', response_model=UserRead)
+@router.put('/{user_id}', response_model=UserRead)
 async def update_user(
     user_id: int,
     new_user_data: UserUpdate,
