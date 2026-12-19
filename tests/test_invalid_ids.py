@@ -13,7 +13,7 @@ import pytest
         ("GET", "/customers/99999", None),
         (
             "PUT",
-            "/customers/99999/update",
+            "/customers/99999",
             {
                 "name": "Ghost LLC",
                 "phone": "123",
