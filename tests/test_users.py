@@ -80,7 +80,7 @@ async def test_update_user(auth_client: AsyncClient, test_user: dict):
         "department": "Sales",
     }
 
-    response = await auth_client.put(f"/users/{user_id}", json=update_data)
+    response = await auth_client.patch(f"/users/{user_id}", json=update_data)
     assert response.status_code == 200
 
     get_response = await auth_client.get(f"/users/{user_id}")

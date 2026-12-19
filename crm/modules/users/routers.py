@@ -48,7 +48,7 @@ async def get_user(user_id: int, db: AsyncSession = Depends(get_db)):
         )
 
 
-@router.put('/{user_id}', response_model=UserRead)
+@router.patch('/{user_id}', response_model=UserRead)
 async def update_user(
     user_id: int,
     new_user_data: UserUpdate,
@@ -94,7 +94,7 @@ async def delete_user(
         )
 
 
-@router.put('/{user_id}/role',response_model=UserRead, dependencies=[Depends(admin_permission)])
+@router.patch('/{user_id}/role',response_model=UserRead, dependencies=[Depends(admin_permission)])
 async def user_role(        
     user_id: int,
     upd_role: UserRoleUpdate,
