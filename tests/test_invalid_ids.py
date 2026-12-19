@@ -22,7 +22,7 @@ import pytest
                 "address": "Ghost St.",
             },
         ),
-        ("DELETE", "/customers/99999/delete", None),
+        ("DELETE", "/customers/99999", None),
                 
         # Deals
         ("GET", "/deals/99999", None),

@@ -28,7 +28,7 @@ import pytest
                 "address": "Upd St.",
             },
         ),
-        ("DELETE", "/customers/1/delete", None),
+        ("DELETE", "/customers/1", None),
 
         # User can't CREATE, UPDATE, DELETE Deal
         (

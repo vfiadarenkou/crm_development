@@ -87,7 +87,7 @@ async def test_update_customer(manager_client, test_customer):
 async def test_delete_customer(db_session: AsyncSession, manager_client, test_customer):
     customer_id = test_customer.id
 
-    response = await manager_client.delete(f'/customers/{customer_id}/delete')
+    response = await manager_client.delete(f'/customers/{customer_id}')
 
     assert response.status_code in (200, 204)
 
