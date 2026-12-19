@@ -6,13 +6,13 @@ import pytest
     [
         #Users
         ("GET", "/users/99999", None),
-        ("PATCH", "/users/99999/update", {"first_name": "Ghost"}),
+        ("PUT", "/users/99999/update", {"first_name": "Ghost"}),
         ("DELETE", "/users/99999/delete", None),
 
         #Customers
         ("GET", "/customers/99999", None),
         (
-            "PATCH",
+            "PUT",
             "/customers/99999/update",
             {
                 "name": "Ghost LLC",

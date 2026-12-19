@@ -33,7 +33,7 @@ import pytest
         # User can't CREATE, UPDATE, DELETE Deal
         (
             "POST",
-            "/deals/create",
+            "/deals",
             {
                 "name": "Forbidden Deal",
                 "customer_id": 1,
@@ -45,7 +45,7 @@ import pytest
         ),
         (
             "PATCH",
-            "/deals/1/update",
+            "/deals/1",
             {
                 "name": "Upd Deal",
                 "customer_id": 1,
@@ -55,7 +55,7 @@ import pytest
                 "description": "Desc",
             },
         ),
-        ("DELETE", "/deals/1/delete", None),
+        ("DELETE", "/deals/1", None),
     ],
 )
 async def test_user_forbidden_actions(auth_client, test_customer, test_deal, method, url, payload):
