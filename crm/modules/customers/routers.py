@@ -14,7 +14,7 @@ from crm.common.pagination import PaginationParams, PaginationResponse
 router = APIRouter(prefix='/customers', tags=["Customers"])
 
 
-@router.post('/create', dependencies=[Depends(admin_manager_permission)])
+@router.post('', dependencies=[Depends(admin_manager_permission)])
 async def create_customer(new_customer_data: CustomerCreate, db: AsyncSession = Depends(get_db)):
     new_customer = await crud.create_customer(db=db, new_customer_data=new_customer_data)
     return new_customer
@@ -47,7 +47,7 @@ async def get_customer(customer_id: int, db: AsyncSession = Depends(get_db)):
         )
 
 
-@router.put('/{customer_id}/update', dependencies=[Depends(admin_manager_permission)])
+@router.patch('/{customer_id}', dependencies=[Depends(admin_manager_permission)])
 async def update_customer(new_customer_data: CustomerUpdate, customer_id: int, db: AsyncSession = Depends(get_db)):
     updated_customer = await crud.update_customer(db=db, new_customer_data=new_customer_data, customer_id=customer_id)
 
@@ -59,7 +59,7 @@ async def update_customer(new_customer_data: CustomerUpdate, customer_id: int, d
         )
 
 
-@router.delete('/{customer_id}/delete', dependencies=[Depends(admin_manager_permission)])
+@router.delete('/{customer_id}', dependencies=[Depends(admin_manager_permission)])
 async def delete_customer(customer_id: int, db: AsyncSession = Depends(get_db)):
     customer = await crud.get_customer(customer_id=customer_id, db=db)
 

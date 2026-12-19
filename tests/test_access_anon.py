@@ -31,7 +31,7 @@ async def test_delete_user_anon(async_client: AsyncClient, test_user: dict):
 
 @pytest.mark.asyncio
 async def test_create_customer_anon(async_client: AsyncClient):
-    response = await async_client.post("/customers/create")
+    response = await async_client.post("/customers")
     assert response.status_code == 401 
 
 
@@ -51,14 +51,14 @@ async def test_read_customer_anon(async_client: AsyncClient, test_customer: dict
 @pytest.mark.asyncio
 async def test_update_customer_anon(async_client: AsyncClient, test_customer: dict):
     customer_id = test_customer.id
-    response = await async_client.put(f"/customers/{customer_id}/update")
+    response = await async_client.patch(f"/customers/{customer_id}")
     assert response.status_code == 401
 
 
 @pytest.mark.asyncio
 async def test_delete_customer_anon(async_client: AsyncClient, test_customer: dict):
     customer_id = test_customer.id
-    response = await async_client.delete(f"/customers/{customer_id}/delete")
+    response = await async_client.delete(f"/customers/{customer_id}")
     assert response.status_code == 401
 
 
@@ -84,12 +84,12 @@ async def test_read_deal_anon(async_client: AsyncClient, test_deal):
 @pytest.mark.asyncio
 async def test_update_deal_anon(async_client: AsyncClient, test_deal):
     deal_id = test_deal.id
-    response = await async_client.put(f"/deals/{deal_id}/update")
+    response = await async_client.patch(f"/deals/{deal_id}")
     assert response.status_code == 401
 
 
 @pytest.mark.asyncio
 async def test_delete_deal_anon(async_client: AsyncClient, test_deal):
     deal_id = test_deal.id
-    response = await async_client.delete(f"/deals/{deal_id}/delete")
+    response = await async_client.delete(f"/deals/{deal_id}")
     assert response.status_code == 401

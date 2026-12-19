@@ -194,7 +194,7 @@ async def five_customers(manager_client):
             "website": f"pagi{i}.com",
             "address": f"Street {i}",
         }
-        response = await manager_client.post("/customers/create", json=payload)
+        response = await manager_client.post("/customers", json=payload)
         response.raise_for_status()
         customers.append(response.json())
     return customers
@@ -224,7 +224,7 @@ async def five_deals(manager_client, test_customer, five_users):
     stages = list(DealStage)
     deals = []
     for i in range(5):
-        response = await manager_client.post("/deals/create", json={
+        response = await manager_client.post("/deals", json={
             "name": f"PagiDeal {i}",
             "customer_id": test_customer.id,
             "responsible_id": five_users[i % 2]["id"],

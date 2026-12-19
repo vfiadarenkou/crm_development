@@ -8,7 +8,7 @@ import pytest
         # User can't CREATE, UPDATE, DELETE Customer
         (
             "POST",
-            "/customers/create",
+            "/customers",
             {
                 "name": "Forbidden LLC",
                 "phone": "123",
@@ -18,8 +18,8 @@ import pytest
             },
         ),
         (
-            "PUT",
-            "/customers/1/update",
+            "PATCH",
+            "/customers/1",
             {
                 "name": "Upd LLC",
                 "phone": "123",
@@ -28,12 +28,12 @@ import pytest
                 "address": "Upd St.",
             },
         ),
-        ("DELETE", "/customers/1/delete", None),
+        ("DELETE", "/customers/1", None),
 
         # User can't CREATE, UPDATE, DELETE Deal
         (
             "POST",
-            "/deals/create",
+            "/deals",
             {
                 "name": "Forbidden Deal",
                 "customer_id": 1,
@@ -44,8 +44,8 @@ import pytest
             },
         ),
         (
-            "PUT",
-            "/deals/1/update",
+            "PATCH",
+            "/deals/1",
             {
                 "name": "Upd Deal",
                 "customer_id": 1,
@@ -55,7 +55,7 @@ import pytest
                 "description": "Desc",
             },
         ),
-        ("DELETE", "/deals/1/delete", None),
+        ("DELETE", "/deals/1", None),
     ],
 )
 async def test_user_forbidden_actions(auth_client, test_customer, test_deal, method, url, payload):
