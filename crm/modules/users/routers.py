@@ -15,7 +15,7 @@ from crm.common.pagination import PaginationParams, PaginationResponse
 router = APIRouter(prefix='/users', tags=["Users"])
 
 
-@router.post('/create', response_model=UserRead)
+@router.post('', response_model=UserRead)
 async def create_user(new_user_data: UserCreate, db: AsyncSession = Depends(get_db)):
     new_user = await crud.create_user(db=db, new_user_data=new_user_data)
     return new_user
@@ -48,7 +48,7 @@ async def get_user(user_id: int, db: AsyncSession = Depends(get_db)):
         )
 
 
-@router.put('/{user_id}/update', response_model=UserRead)
+@router.patch('/{user_id}', response_model=UserRead)
 async def update_user(
     user_id: int,
     new_user_data: UserUpdate,
@@ -71,7 +71,7 @@ async def update_user(
         )
 
 
-@router.delete('/{user_id}/delete')
+@router.delete('/{user_id}')
 async def delete_user(
     user_id: int,
     db: AsyncSession = Depends(get_db),
@@ -94,7 +94,7 @@ async def delete_user(
         )
 
 
-@router.put('/{user_id}/role',response_model=UserRead, dependencies=[Depends(admin_permission)])
+@router.patch('/{user_id}/role',response_model=UserRead, dependencies=[Depends(admin_permission)])
 async def user_role(        
     user_id: int,
     upd_role: UserRoleUpdate,

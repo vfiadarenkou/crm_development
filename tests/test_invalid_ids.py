@@ -6,8 +6,8 @@ import pytest
     [
         #Users
         ("GET", "/users/99999", None),
-        ("PUT", "/users/99999/update", {"first_name": "Ghost"}),
-        ("DELETE", "/users/99999/delete", None),
+        ("PATCH", "/users/99999", {"first_name": "Ghost"}),
+        ("DELETE", "/users/99999", None),
 
         #Customers
         ("GET", "/customers/99999", None),
