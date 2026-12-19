@@ -18,7 +18,7 @@ import pytest
             },
         ),
         (
-            "PUT",
+            "PATCH",
             "/customers/1",
             {
                 "name": "Upd LLC",

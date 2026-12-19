@@ -12,7 +12,7 @@ import pytest
         #Customers
         ("GET", "/customers/99999", None),
         (
-            "PUT",
+            "PATCH",
             "/customers/99999",
             {
                 "name": "Ghost LLC",

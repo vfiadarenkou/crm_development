@@ -73,7 +73,7 @@ async def test_update_customer(manager_client, test_customer):
         'address': "upd_Test St., Test State",
     }
 
-    response = await manager_client.put(f'/customers/{customer_id}', json=update_data)
+    response = await manager_client.patch(f'/customers/{customer_id}', json=update_data)
 
     assert response.status_code == 200
 
