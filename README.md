@@ -20,4 +20,16 @@ A modern, asynchronous, and lightweight Customer Relationship Management (CRM) s
 
 All list endpoints (`/clients`, `/users`, `/deals`) support offset pagination and flexible filtering. Filters are applied **before** pagination, so `total` always reflects the filtered dataset.
 
->>>>>>> main
+## 📁 Project Structure
+
+The project follows a modular architecture where each business domain is isolated with its own models, schemas, CRUD operations, and routers:
+
+ASCII
+crm/
+├── common/          # Shared enums (UserRole, UserDepartment, DealStage) and utilities
+├── core/            # App configuration, database setup, and security (JWT)
+├── modules/
+│   ├── users/       # User, role, and department management
+│   ├── customers/   # Customer records management and filtering
+│   └── deals/       # Deal tracking and pipeline stages
+└── main.py          # FastAPI application entry point
