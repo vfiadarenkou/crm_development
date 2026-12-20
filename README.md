@@ -10,9 +10,6 @@ A modern, asynchronous, and lightweight Customer Relationship Management (CRM) s
 - **Database Migrations:** Alembic
 - **Data Validation:** Pydantic V2
 - **Authentication & Security:** JWT (JSON Web Tokens), OAuth2, Bcrypt hashing
-<!-- <<<<<<< feature/docker -->
-- **Testing:** Pytest, HTTPX, aiosqlite (isolated in-memory DB for tests)
-=======
 - **Testing:** Pytest, HTTPX, aiosqlite (isolated in-memory DB for tests)
 - **Package Manager:** [uv](https://github.com/astral-sh/uv)
 
@@ -24,12 +21,21 @@ All list endpoints (`/clients`, `/users`, `/deals`) support offset pagination an
 
 The project follows a modular architecture where each business domain is isolated with its own models, schemas, CRUD operations, and routers:
 
-ASCII
-crm/
-├── common/          # Shared enums (UserRole, UserDepartment, DealStage) and utilities
-├── core/            # App configuration, database setup, and security (JWT)
-├── modules/
-│   ├── users/       # User, role, and department management
-│   ├── customers/   # Customer records management and filtering
-│   └── deals/       # Deal tracking and pipeline stages
-└── main.py          # FastAPI application entry point
+```text
+.
+├── alembic/                 # Database migrations (Alembic)
+├── crm/
+│   ├── common/              # Shared enums (UserRole, UserDepartment, DealStage) and utilities
+│   ├── core/                # App configuration, database setup, and security (JWT)
+│   ├── modules/             # Domain modules (users, customers, deals)
+│   └── scripts/             # CLI utility scripts (e.g., admin creation)
+├── tests/                   # Async test suite (Pytest, HTTPX)
+├── alembic.ini              # Alembic configuration
+├── docker-compose.yml       # Multi-container Docker setup
+├── Dockerfile               # Application container image
+├── main.py                  # FastAPI application entry point
+├── Makefile                 # Shortcut commands for testing and running
+├── pyproject.toml           # Project metadata and dependencies
+├── seed_*.sql               # SQL seed scripts for initial database data
+└── uv.lock                  # Locked dependency versions (uv)
+```
