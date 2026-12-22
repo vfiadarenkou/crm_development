@@ -39,3 +39,10 @@ The project follows a modular architecture where each business domain is isolate
 ├── seed_*.sql               # SQL seed scripts for initial database data
 └── uv.lock                  # Locked dependency versions (uv)
 ```
+
+## 🔐 Role-Based Access Control (RBAC)
+
+Access to endpoints is restricted via custom FastAPI dependencies based on user roles:
+- **Admin:** Full access to users, customers, and deals management.
+- **Manager:** Can create, update, and delete customers and deals; read-only access to users.
+- **User:** Read-only access to CRM entities.
