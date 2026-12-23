@@ -42,33 +42,34 @@ class DealFilter(BaseModel):
     min_price: int | None = None
     max_price: int | None = None
 
-    def apply_filters(self, query):
-        str_conditions = {
-            DealModel.name: self.name,
-            DealModel.description: self.description,
-        }
 
-        for field, value in str_conditions.items():
-            if value is not None:
-                query = query.where(field.ilike(f"%{value}%"))
+    # def apply_filters(self, query):
+    #     str_conditions = {
+    #         DealModel.name: self.name,
+    #         DealModel.description: self.description,
+    #     }
 
-        enum_int_conditions = {
-            DealModel.customer_id: self.customer_id,
-            DealModel.responsible_id: self.responsible_id,
-            DealModel.stage: self.stage,
-        }
+    #     for field, value in str_conditions.items():
+    #         if value is not None:
+    #             query = query.where(field.ilike(f"%{value}%"))
 
-        for field, value in enum_int_conditions.items():
-            if value is not None:
-                query = query.where(field == value)
+    #     enum_int_conditions = {
+    #         DealModel.customer_id: self.customer_id,
+    #         DealModel.responsible_id: self.responsible_id,
+    #         DealModel.stage: self.stage,
+    #     }
 
-        range_conditions = [
-            (DealModel.price, operator.ge, self.min_price),
-            (DealModel.price, operator.le, self.max_price),
-        ]
+    #     for field, value in enum_int_conditions.items():
+    #         if value is not None:
+    #             query = query.where(field == value)
 
-        for field, op, value in range_conditions:
-            if value is not None:
-                query = query.where(op(field, value))
+    #     range_conditions = [
+    #         (DealModel.price, operator.ge, self.min_price),
+    #         (DealModel.price, operator.le, self.max_price),
+    #     ]
 
-        return query
+    #     for field, op, value in range_conditions:
+    #         if value is not None:
+    #             query = query.where(op(field, value))
+
+    #     return query
