@@ -1,11 +1,11 @@
-from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import func, Select, select
 import operator
 
-from crm.modules.deals.models import DealModel
-from crm.modules.deals.schema import DealCreate, DealFilter, DealUpdate
+from sqlalchemy import Select, func, select
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from crm.common.pagination import PaginationParams
+from crm.modules.deals.models import DealModel
+from crm.modules.deals.schema import DealCreate, DealFilter, DealUpdate
 
 
 async def create_deal(new_deal_data: DealCreate, db: AsyncSession) -> DealModel:

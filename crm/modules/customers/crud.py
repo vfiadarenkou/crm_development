@@ -1,12 +1,12 @@
 from sqlalchemy import func, select
-
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
 
-from .models import CustomerModel
-from .schema import CustomerCreate, CustomerUpdate, CustomerFilter
+from crm.common.pagination import PaginationParams
 
-from crm.common.pagination import PaginationParams, PaginationResponse
+from .models import CustomerModel
+from .schema import CustomerCreate, CustomerFilter, CustomerUpdate
+
 
 async def create_customer(db: AsyncSession, new_customer_data: CustomerCreate) -> CustomerModel | None:
     db_new_customer = CustomerModel(**new_customer_data.model_dump())

@@ -1,9 +1,9 @@
-import operator
 from datetime import datetime
+
 from pydantic import BaseModel, ConfigDict, Field
+
 from crm.common.enums import DealStage
 
-from crm.modules.deals.models import DealModel
 
 class DealBase(BaseModel):
     name: str
