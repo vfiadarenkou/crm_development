@@ -40,7 +40,7 @@ async def get_deals(
 
 
 
-async def update_deal(new_deal_data: DealCreate, deal_id: int, db: AsyncSession) -> DealModel | None:
+async def update_deal(new_deal_data: DealUpdate, deal_id: int, db: AsyncSession) -> DealModel | None:
     deal = await db.execute(select(DealModel).filter(DealModel.id == deal_id))
     db_deal = deal.scalars().first()
 
