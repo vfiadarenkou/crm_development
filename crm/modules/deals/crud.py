@@ -3,7 +3,7 @@ from sqlalchemy import func, Select, select
 import operator
 
 from crm.modules.deals.models import DealModel
-from crm.modules.deals.schema import DealCreate, DealFilter
+from crm.modules.deals.schema import DealCreate, DealFilter, DealUpdate
 
 from crm.common.pagination import PaginationParams
 
@@ -27,7 +27,7 @@ async def get_deals(
     filters: DealFilter
         ) -> tuple[list[DealModel], int]:
 
-    query = filters.apply_filters(select(DealModel))
+    query = filters._apply_filters(select(DealModel))
     
     count_query = select(func.count()).select_from(query.subquery())
     total = await db.scalar(count_query) or 0    
