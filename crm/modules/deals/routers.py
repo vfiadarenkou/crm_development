@@ -62,10 +62,6 @@ async def update_deal(new_deal_data: DealUpdate, deal_id: int, db: AsyncSession 
 async def delete_deal(deal_id: int, db: AsyncSession = Depends(get_db)):
     deal = await crud.get_deal(deal_id=deal_id, db=db)
 
-    if deal:
-        await crud.delete_deal(db=db, deal_id=deal_id)
-        return
-    else:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND, detail='Deal not found'
-        )
+    if not deal:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Deal not found")
+    await crud.delete_deal(deal=deal, db=db)
