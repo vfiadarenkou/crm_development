@@ -63,6 +63,34 @@ async def delete_deal(deal_id: int, db: AsyncSession) -> None:
     await db.commit()
 
 
-def _apply_deal_filters(stmt: Select, filters: DealFilter) -> Select:
-    ...
-    return stmt
+def _apply_deal_filters(query: Select, filters: DealFilter) -> Select:
+    
+    str_conditions = {
+        DealModel.name: filters.name,
+        DealModel.description: filters.description,
+    }
+
+    for field, value in str_conditions.items():
+        if value is not None:
+            query = query.where(field.ilike(f"%{value}%"))
+
+    enum_int_conditions = {
+        DealModel.customer_id: filters.customer_id,
+        DealModel.responsible_id: filters.responsible_id,
+        DealModel.stage: filters.stage,
+    }
+
+    for field, value in enum_int_conditions.items():
+        if value is not None:
+            query = query.where(field == value)
+
+    range_conditions = [
+        (DealModel.price, operator.ge, filters.min_price),
+        (DealModel.price, operator.le, filters.max_price),
+    ]
+
+    for field, op, value in range_conditions:
+        if value is not None:
+            query = query.where(op(field, value))
+
+    return query
