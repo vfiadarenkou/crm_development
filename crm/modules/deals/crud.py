@@ -1,6 +1,6 @@
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
-from sqlalchemy import func
+from sqlalchemy import func, Select
 
 from crm.modules.deals.models import DealModel
 from crm.modules.deals.schema import DealCreate, DealFilter
@@ -61,3 +61,8 @@ async def delete_deal(deal_id: int, db: AsyncSession) -> None:
     deal = await db.execute(select(DealModel).filter(DealModel.id == deal_id))
     await db.delete(deal.scalars().first())
     await db.commit()
+
+
+def _apply_deal_filters(stmt: Select, filters: DealFilter) -> Select:
+    ...
+    return stmt
