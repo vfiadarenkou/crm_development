@@ -27,7 +27,7 @@ async def get_deals(
     filters: DealFilter
         ) -> tuple[list[DealModel], int]:
 
-    query = filters._apply_filters(select(DealModel))
+    query = _apply_deal_filters(select(DealModel), filters)
     
     count_query = select(func.count()).select_from(query.subquery())
     total = await db.scalar(count_query) or 0    
