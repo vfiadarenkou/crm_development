@@ -17,10 +17,6 @@ from sqlalchemy.ext.asyncio import async_engine_from_config
 from alembic import context
 from crm.core.database import Base
 
-from crm.modules.users.models import UserModel
-from crm.modules.deals.models import DealModel
-from crm.modules.customers.models import CustomerModel
-
 Base.registry.configure()
 
 target_metadata = Base.metadata

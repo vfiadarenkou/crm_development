@@ -2,19 +2,15 @@ import pytest
 from httpx import ASGITransport, AsyncClient
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
+from crm.common.enums import DealStage, UserRole
 from crm.core.database import Base, get_db
 from crm.modules.customers import crud as customer_crud
 from crm.modules.customers.schema import CustomerCreate
 from crm.modules.deals import crud as deal_crud
 from crm.modules.deals.schema import DealCreate
-from main import app as application
-
-from crm.common.enums import UserRole
 from crm.modules.users import crud as user_crud
 from crm.modules.users.schema import UserRoleUpdate
-
-from crm.common.enums import DealStage
-
+from main import app as application
 
 TEST_BASE_URL = "sqlite+aiosqlite:///:memory:"
 engine_test = create_async_engine(TEST_BASE_URL, echo=False)

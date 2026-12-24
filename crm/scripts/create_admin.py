@@ -1,12 +1,13 @@
 
 import asyncio
+from getpass import getpass
+
+from pydantic import ValidationError
+
+from crm.common.enums import Department, UserRole
 from crm.core.database import AsyncSessionLocal
 from crm.modules.users import crud
 from crm.modules.users.schema import UserCreate, UserRoleUpdate
-from pydantic import ValidationError
-from getpass import getpass
-
-from crm.common.enums import Department, UserRole
 
 
 async def main():

@@ -1,15 +1,13 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from crm.common.pagination import PaginationParams, PaginationResponse
 from crm.core.database import get_db
-from crm.core.security import get_current_user
 from crm.core.permissions import admin_manager_permission, admin_manager_user_permission
 from crm.modules.customers import crud
-
-from .schema import CustomerCreate, CustomerUpdate, CustomerRead
-
 from crm.modules.customers.schema import CustomerFilter
-from crm.common.pagination import PaginationParams, PaginationResponse
+
+from .schema import CustomerCreate, CustomerRead, CustomerUpdate
 
 router = APIRouter(prefix='/customers', tags=["Customers"])
 

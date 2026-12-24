@@ -1,11 +1,11 @@
+import operator
+
+from sqlalchemy import Select, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy.future import select
-from sqlalchemy import func
 
+from crm.common.pagination import PaginationParams
 from crm.modules.deals.models import DealModel
-from crm.modules.deals.schema import DealCreate, DealFilter
-
-from crm.common.pagination import PaginationParams, PaginationResponse
+from crm.modules.deals.schema import DealCreate, DealFilter, DealUpdate
 
 
 async def create_deal(new_deal_data: DealCreate, db: AsyncSession) -> DealModel:
@@ -27,7 +27,7 @@ async def get_deals(
     filters: DealFilter
         ) -> tuple[list[DealModel], int]:
 
-    query = filters.apply_filters(select(DealModel))
+    query = _apply_deal_filters(select(DealModel), filters)
     
     count_query = select(func.count()).select_from(query.subquery())
     total = await db.scalar(count_query) or 0    
@@ -40,7 +40,7 @@ async def get_deals(
 
 
 
-async def update_deal(new_deal_data: DealCreate, deal_id: int, db: AsyncSession) -> DealModel | None:
+async def update_deal(new_deal_data: DealUpdate, deal_id: int, db: AsyncSession) -> DealModel | None:
     deal = await db.execute(select(DealModel).filter(DealModel.id == deal_id))
     db_deal = deal.scalars().first()
 
@@ -57,7 +57,39 @@ async def update_deal(new_deal_data: DealCreate, deal_id: int, db: AsyncSession)
     return db_deal
 
 
-async def delete_deal(deal_id: int, db: AsyncSession) -> None:
-    deal = await db.execute(select(DealModel).filter(DealModel.id == deal_id))
-    await db.delete(deal.scalars().first())
+async def delete_deal(deal: DealModel, db: AsyncSession) -> None:
+    await db.delete(deal)
     await db.commit()
+
+
+def _apply_deal_filters(query: Select, filters: DealFilter) -> Select:
+    
+    str_conditions = {
+        DealModel.name: filters.name,
+        DealModel.description: filters.description,
+    }
+
+    for field, value in str_conditions.items():
+        if value is not None:
+            query = query.where(field.ilike(f"%{value}%"))
+
+    enum_int_conditions = {
+        DealModel.customer_id: filters.customer_id,
+        DealModel.responsible_id: filters.responsible_id,
+        DealModel.stage: filters.stage,
+    }
+
+    for field, value in enum_int_conditions.items():
+        if value is not None:
+            query = query.where(field == value)
+
+    range_conditions = [
+        (DealModel.price, operator.ge, filters.min_price),
+        (DealModel.price, operator.le, filters.max_price),
+    ]
+
+    for field, op, value in range_conditions:
+        if value is not None:
+            query = query.where(op(field, value))
+
+    return query

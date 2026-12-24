@@ -1,14 +1,13 @@
-from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import func, select
+from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
 
+from crm.common.pagination import PaginationParams
 from crm.core.security import get_password_hash
+from crm.modules.users.schema import UserFilter
 
 from .models import UserModel
 from .schema import UserCreate, UserUpdate
-
-from crm.modules.users.schema import UserFilter
-from crm.common.pagination import PaginationParams, PaginationResponse
 
 
 async def create_user(db: AsyncSession, new_user_data: UserCreate) -> UserModel:

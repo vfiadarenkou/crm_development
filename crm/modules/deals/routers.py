@@ -1,12 +1,12 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from crm.common.pagination import PaginationParams, PaginationResponse
 from crm.core.database import get_db
 from crm.core.permissions import admin_manager_permission, admin_manager_user_permission
 from crm.modules.deals import crud
 
-from .schema import DealCreate, DealUpdate, DealFilter, DealRead
-from crm.common.pagination import PaginationParams, PaginationResponse
+from .schema import DealCreate, DealFilter, DealRead, DealUpdate
 
 router = APIRouter(prefix='/deals', tags=["Deals"])
 
@@ -62,10 +62,6 @@ async def update_deal(new_deal_data: DealUpdate, deal_id: int, db: AsyncSession 
 async def delete_deal(deal_id: int, db: AsyncSession = Depends(get_db)):
     deal = await crud.get_deal(deal_id=deal_id, db=db)
 
-    if deal:
-        await crud.delete_deal(db=db, deal_id=deal_id)
-        return
-    else:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND, detail='Deal not found'
-        )
+    if not deal:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Deal not found")
+    await crud.delete_deal(deal=deal, db=db)

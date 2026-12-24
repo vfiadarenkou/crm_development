@@ -1,16 +1,15 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from crm.common.enums import UserRole
+from crm.common.pagination import PaginationParams, PaginationResponse
 from crm.core.database import get_db
 from crm.core.permissions import admin_manager_user_permission, admin_permission
-from crm.common.enums import UserRole
 from crm.modules.users import crud
+from crm.modules.users.schema import UserFilter
 
 from .models import UserModel
-from .schema import UserCreate, UserRead, UserUpdate, UserRoleUpdate
-
-from crm.modules.users.schema import UserFilter
-from crm.common.pagination import PaginationParams, PaginationResponse
+from .schema import UserCreate, UserRead, UserRoleUpdate, UserUpdate
 
 router = APIRouter(prefix='/users', tags=["Users"])
 

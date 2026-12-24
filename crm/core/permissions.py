@@ -1,8 +1,8 @@
 from fastapi import Depends, HTTPException, status
-from crm.common.enums import UserRole
-from crm.modules.users.models import UserModel
 
+from crm.common.enums import UserRole
 from crm.core.security import get_current_user
+from crm.modules.users.models import UserModel
 
 
 class RoleCheck:
