@@ -1,6 +1,6 @@
 # 🚀 FastAPI CRM System
 
-A modern, asynchronous, and lightweight Customer Relationship Management (CRM) system built for managing clients, users, and deals. Designed with a strong focus on high performance, clean architecture, and security.
+A modern, asynchronous, and lightweight Customer Relationship Management (CRM) system built for managing customers, users, and deals. Designed with a strong focus on high performance, clean architecture, and security.
 
 ## 🛠 Tech Stack
 
@@ -15,7 +15,7 @@ A modern, asynchronous, and lightweight Customer Relationship Management (CRM) s
 
 ## 📄 Pagination & Filtering
 
-All list endpoints (`/clients`, `/users`, `/deals`) support offset pagination and flexible filtering. Filters are applied **before** pagination, so `total` always reflects the filtered dataset.
+All list endpoints (`/customers`, `/users`, `/deals`) support offset pagination and flexible filtering. Filters are applied **before** pagination, so `total` always reflects the filtered dataset.
 
 ## 📁 Project Structure
 
