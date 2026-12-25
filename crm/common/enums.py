@@ -1,13 +1,13 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class UserRole(str, Enum):
+class UserRole(str, StrEnum):
     ADMIN = "Admin"
     MANAGER = "Manager"
     USER = "User"
 
 
-class Department(str, Enum):
+class Department(str, StrEnum):
     SALES = "Sales"
     FINANCE = "Finance"
     SUPPORT = "Support"
@@ -15,7 +15,7 @@ class Department(str, Enum):
     NONE = "None"
 
 
-class DealStage(str, Enum):
+class DealStage(str, StrEnum):
     DRAFT = "Draft"
     NEGOTIATIONS = "Negotiations"
     SIGNED = "Signed"
