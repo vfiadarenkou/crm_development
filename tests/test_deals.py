@@ -112,3 +112,15 @@ async def test_delete_deal(db_session: AsyncSession, manager_client, test_deal):
 
     deleted_deal = await crud.get_deal(db=db_session, deal_id=deal_id)
     assert deleted_deal is None
+
+
+@pytest.mark.asyncio
+async def test_update_deal_explicit_null_rejected(db_session: AsyncSession, test_deal, manager_client):
+
+    update_data = {
+        "name": None
+    }
+
+    response = await manager_client.patch(f'/deals/{test_deal.id}', json=update_data)
+
+    assert response.status_code == 422
