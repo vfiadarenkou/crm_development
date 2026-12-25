@@ -1,6 +1,8 @@
+from typing import Any
+
 from datetime import datetime
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from crm.common.enums import DealStage
 
@@ -31,6 +33,13 @@ class DealUpdate(BaseModel):
     price: int | None = Field(default=None, ge=0)
     stage: DealStage | None = None
     description: str | None = None
+
+    @field_validator("name", "price", "stage", "customer_id", "responsible_id")
+    @classmethod
+    def prevent_explicit_null(cls, v: Any) -> Any:
+        if v is None:
+            raise ValueError("Field cannot be null")
+        return v
 
 
 class DealFilter(BaseModel):
