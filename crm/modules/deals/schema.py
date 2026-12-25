@@ -11,7 +11,7 @@ class DealBase(BaseModel):
     name: str
     customer_id: int
     responsible_id: int
-    price: int = Field(default=None, ge=0)
+    price: int = Field(ge=0)
     stage: DealStage
     description: str | None = None
 
