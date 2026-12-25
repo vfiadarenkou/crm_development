@@ -18,7 +18,7 @@ async def test_create_user(async_client: AsyncClient):
     }
 
     response = await async_client.post("/users", json=user_data)
-    
+
     assert response.status_code == 200
     data = response.json()
     assert data["email"] == user_data["email"]
@@ -29,7 +29,7 @@ async def test_create_user(async_client: AsyncClient):
 
 @pytest.mark.asyncio
 async def test_read_users(async_client: AsyncClient, auth_client, test_user: dict):
-    
+
     user_data2 = {
         "first_name": "Test2",
         "last_name": "User2",

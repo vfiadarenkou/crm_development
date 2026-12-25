@@ -26,11 +26,11 @@ async def main():
             email=email,
             department=department,
             password=password
-        )    
+        )
     except ValidationError as e:
         print("Validation error creating user:", e)
         return
-    
+
     async with AsyncSessionLocal() as db:
         try:
             user = await crud.create_user(db=db, new_user_data=user_data)

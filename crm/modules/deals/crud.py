@@ -28,9 +28,9 @@ async def get_deals(
         ) -> tuple[list[DealModel], int]:
 
     query = _apply_deal_filters(select(DealModel), filters)
-    
+
     count_query = select(func.count()).select_from(query.subquery())
-    total = await db.scalar(count_query) or 0    
+    total = await db.scalar(count_query) or 0
 
     query = query.order_by(DealModel.id).offset(pagination.offset).limit(pagination.limit)
     result = await db.execute(query)
@@ -63,7 +63,7 @@ async def delete_deal(deal: DealModel, db: AsyncSession) -> None:
 
 
 def _apply_deal_filters(query: Select, filters: DealFilter) -> Select:
-    
+
     str_conditions = {
         DealModel.name: filters.name,
         DealModel.description: filters.description,

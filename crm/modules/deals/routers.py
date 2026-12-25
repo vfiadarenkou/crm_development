@@ -35,9 +35,9 @@ async def get_deals(
     filter: DealFilter = Depends(),
     pagination: PaginationParams = Depends()
     ):
-    
+
     deals, total = await crud.get_deals(db=db, pagination=pagination, filters=filter)
-    
+
     return {
         'items': deals,
         'total': total,
