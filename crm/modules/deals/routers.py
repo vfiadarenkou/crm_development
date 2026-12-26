@@ -1,5 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.exc import IntegrityError
 
 from crm.common.pagination import PaginationParams, PaginationResponse
 from crm.core.database import get_db
@@ -48,10 +49,16 @@ async def get_deals(
 
 @router.patch('/{deal_id}', dependencies=[Depends(admin_manager_permission)], response_model=DealRead)
 async def update_deal(new_deal_data: DealUpdate, deal_id: int, db: AsyncSession = Depends(get_db)):
-    deal = await crud.update_deal(new_deal_data=new_deal_data, deal_id=deal_id, db=db)
+    try:
+        new_deal = await crud.create_deal(new_deal_data=new_deal_data, db=db)
+    except IntegrityError:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Referenced customer or responsible user does not exist",
+        ) from None
 
-    if deal:
-        return deal
+    if new_deal:
+        return new_deal
     else:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND, detail='Deal not found'
