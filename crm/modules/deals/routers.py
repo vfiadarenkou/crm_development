@@ -14,7 +14,13 @@ router = APIRouter(prefix='/deals', tags=["Deals"])
 
 @router.post('', dependencies=[Depends(admin_manager_permission)], response_model=DealRead, status_code=status.HTTP_201_CREATED)
 async def create_deal(new_deal_data: DealCreate, db: AsyncSession = Depends(get_db)):
-    new_deal = await crud.create_deal(new_deal_data=new_deal_data, db=db)
+    try:
+        new_deal = await crud.create_deal(new_deal_data=new_deal_data, db=db)
+    except IntegrityError:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Referenced customer or responsible user does not exist",
+        ) from None
     return new_deal
 
 
