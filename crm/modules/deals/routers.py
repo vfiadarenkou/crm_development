@@ -56,7 +56,7 @@ async def get_deals(
 @router.patch('/{deal_id}', dependencies=[Depends(admin_manager_permission)], response_model=DealRead)
 async def update_deal(new_deal_data: DealUpdate, deal_id: int, db: AsyncSession = Depends(get_db)):
     try:
-        new_deal = await crud.create_deal(new_deal_data=new_deal_data, db=db)
+        new_deal = await crud.update_deal(new_deal_data=new_deal_data, db=db, deal_id=deal_id)
     except IntegrityError:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
