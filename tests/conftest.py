@@ -1,6 +1,7 @@
 import pytest
 from httpx import ASGITransport, AsyncClient
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
+from sqlalchemy import event
 
 from crm.common.enums import DealStage, UserRole
 from crm.core.database import Base, get_db
@@ -14,6 +15,13 @@ from main import app as application
 
 TEST_BASE_URL = "sqlite+aiosqlite:///:memory:"
 engine_test = create_async_engine(TEST_BASE_URL, echo=False)
+
+@event.listens_for(engine_test.sync_engine, "connect")
+def set_sqlite_pragma(dbapi_connection, _connection_record):
+    cursor = dbapi_connection.cursor()
+    cursor.execute("PRAGMA foreign_keys=ON")
+    cursor.close()
+
 TestingSessionLocal = async_sessionmaker(expire_on_commit=False, class_=AsyncSession, bind=engine_test)
 
 
