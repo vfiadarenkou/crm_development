@@ -124,3 +124,8 @@ async def test_update_deal_explicit_null_rejected(db_session: AsyncSession, test
     response = await manager_client.patch(f'/deals/{test_deal.id}', json=update_data)
 
     assert response.status_code == 422
+
+
+@pytest.mark.asyncio
+async def test_create_deal_invalid_foreign_key():
+    ...
