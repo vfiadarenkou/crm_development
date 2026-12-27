@@ -1,8 +1,8 @@
 import operator
 
 from sqlalchemy import Select, func, select
-from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.exc import IntegrityError
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from crm.common.pagination import PaginationParams
 from crm.modules.deals.models import DealModel
@@ -12,7 +12,7 @@ from crm.modules.deals.schema import DealCreate, DealFilter, DealUpdate
 async def create_deal(new_deal_data: DealCreate, db: AsyncSession) -> DealModel:
     new_deal = DealModel(**new_deal_data.model_dump())
     db.add(new_deal)
-    
+
     try:
         await db.commit()
     except IntegrityError:
