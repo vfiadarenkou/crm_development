@@ -60,3 +60,7 @@ async def delete_customer(db: AsyncSession, customer_id: int) -> None:
     customer = await db.execute(select(CustomerModel).filter(CustomerModel.id == customer_id))
     await db.delete(customer.scalars().first())
     await db.commit()
+
+
+async def _apply_filters():
+    ...
