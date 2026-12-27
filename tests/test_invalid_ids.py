@@ -23,7 +23,7 @@ import pytest
             },
         ),
         ("DELETE", "/customers/99999", None),
-                
+
         # Deals
         ("GET", "/deals/99999", None),
         (

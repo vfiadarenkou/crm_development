@@ -5,7 +5,7 @@ from crm.core.database import Base
 
 
 class UserModel(Base):
-    
+
     __tablename__ = 'users'
 
     id: Mapped[int] = mapped_column(primary_key=True, index=True)

@@ -5,7 +5,7 @@ from httpx import AsyncClient
 @pytest.mark.asyncio
 async def test_read_users_anon(async_client: AsyncClient):
     response = await async_client.get("/users")
-    assert response.status_code == 401 
+    assert response.status_code == 401
 
 
 @pytest.mark.asyncio
@@ -32,7 +32,7 @@ async def test_delete_user_anon(async_client: AsyncClient, test_user: dict):
 @pytest.mark.asyncio
 async def test_create_customer_anon(async_client: AsyncClient):
     response = await async_client.post("/customers")
-    assert response.status_code == 401 
+    assert response.status_code == 401
 
 
 @pytest.mark.asyncio
@@ -65,7 +65,7 @@ async def test_delete_customer_anon(async_client: AsyncClient, test_customer: di
 @pytest.mark.asyncio
 async def test_create_deal_anon(async_client: AsyncClient):
     response = await async_client.get("/deals")
-    assert response.status_code == 401 
+    assert response.status_code == 401
 
 
 @pytest.mark.asyncio

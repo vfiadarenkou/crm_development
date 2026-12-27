@@ -1,6 +1,5 @@
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy.future import select
 
 from crm.common.pagination import PaginationParams
 
@@ -49,11 +48,11 @@ async def update_customer(db: AsyncSession, customer_id: int, new_customer_data:
     updated_customer = new_customer_data.model_dump(exclude_unset=True)
 
     for field, data in updated_customer.items():
-        setattr(db_customer, field, data) 
+        setattr(db_customer, field, data)
 
     await db.commit()
     await db.refresh(db_customer)
-    
+
     return db_customer
 
 

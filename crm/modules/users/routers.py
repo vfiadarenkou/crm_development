@@ -94,7 +94,7 @@ async def delete_user(
 
 
 @router.patch('/{user_id}/role',response_model=UserRead, dependencies=[Depends(admin_permission)])
-async def user_role(        
+async def user_role(
     user_id: int,
     upd_role: UserRoleUpdate,
     db: AsyncSession = Depends(get_db),

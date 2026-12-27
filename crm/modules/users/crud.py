@@ -1,6 +1,5 @@
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy.future import select
 
 from crm.common.pagination import PaginationParams
 from crm.core.security import get_password_hash
@@ -59,10 +58,10 @@ async def update_user(db: AsyncSession, user_id: int, new_user_data: UserUpdate)
 
     for field, data in update_data.items():
         setattr(db_user, field, data)
-    
+
     await db.commit()
     await db.refresh(db_user)
-    
+
     return db_user
 
 

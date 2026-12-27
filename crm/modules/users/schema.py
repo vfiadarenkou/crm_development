@@ -7,7 +7,7 @@ from crm.modules.users.models import UserModel
 class UserBase(BaseModel):
     first_name: str
     last_name: str
-    department: Department 
+    department: Department
     email : EmailStr
 
 
