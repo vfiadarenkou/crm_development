@@ -16,6 +16,9 @@ from sqlalchemy.ext.asyncio import async_engine_from_config
 
 from alembic import context
 from crm.core.database import Base
+from crm.modules.customers.models import CustomerModel  # noqa: F401
+from crm.modules.deals.models import DealModel  # noqa: F401
+from crm.modules.users.models import UserModel  # noqa: F401
 
 Base.registry.configure()
 
