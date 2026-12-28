@@ -13,7 +13,7 @@ router = APIRouter(prefix='/customers', tags=["Customers"])
 
 
 @router.post('', dependencies=[Depends(admin_manager_permission)])
-async def create_customer(new_customer_data: CustomerCreate, db: AsyncSession = Depends(get_db)):
+async def create_customer(new_customer_data: CustomerCreate, db: AsyncSession = Depends(get_db), status_code=status.HTTP_201_CREATED):
     new_customer = await crud.create_customer(db=db, new_customer_data=new_customer_data)
     return new_customer
 
@@ -61,10 +61,8 @@ async def update_customer(new_customer_data: CustomerUpdate, customer_id: int, d
 async def delete_customer(customer_id: int, db: AsyncSession = Depends(get_db)):
     customer = await crud.get_customer(customer_id=customer_id, db=db)
 
-    if customer:
-        await crud.delete_customer(customer_id=customer_id, db=db)
-        return
-    else:
+    if not customer:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND, detail="Customer not found"
         )
+    await crud.delete_customer(customer_id=customer_id, db=db)
