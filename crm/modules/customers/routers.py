@@ -12,8 +12,8 @@ from .schema import CustomerCreate, CustomerRead, CustomerUpdate
 router = APIRouter(prefix='/customers', tags=["Customers"])
 
 
-@router.post('', dependencies=[Depends(admin_manager_permission)])
-async def create_customer(new_customer_data: CustomerCreate, db: AsyncSession = Depends(get_db), status_code=status.HTTP_201_CREATED):
+@router.post('', dependencies=[Depends(admin_manager_permission)], status_code=status.HTTP_201_CREATED)
+async def create_customer(new_customer_data: CustomerCreate, db: AsyncSession = Depends(get_db)):
     new_customer = await crud.create_customer(db=db, new_customer_data=new_customer_data)
     return new_customer
 
