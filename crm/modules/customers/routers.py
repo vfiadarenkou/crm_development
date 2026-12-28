@@ -57,7 +57,7 @@ async def update_customer(new_customer_data: CustomerUpdate, customer_id: int, d
         )
 
 
-@router.delete('/{customer_id}', dependencies=[Depends(admin_manager_permission)])
+@router.delete('/{customer_id}', dependencies=[Depends(admin_manager_permission)], status_code=status.HTTP_204_NO_CONTENT)
 async def delete_customer(customer_id: int, db: AsyncSession = Depends(get_db)):
     customer = await crud.get_customer(customer_id=customer_id, db=db)
 
