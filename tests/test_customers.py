@@ -88,7 +88,7 @@ async def test_delete_customer(db_session: AsyncSession, manager_client, test_cu
 
     response = await manager_client.delete(f'/customers/{customer_id}')
 
-    assert response.status_code in (200, 204)
+    assert response.status_code == 204
 
     deleted_customer = await crud.get_customer(db=db_session, customer_id=customer_id)
     assert deleted_customer is None
