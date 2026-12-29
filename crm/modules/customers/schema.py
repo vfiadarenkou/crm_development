@@ -1,7 +1,5 @@
 from pydantic import BaseModel, ConfigDict, EmailStr
 
-from crm.modules.customers.models import CustomerModel
-
 
 class CustomerBase(BaseModel):
     name : str
