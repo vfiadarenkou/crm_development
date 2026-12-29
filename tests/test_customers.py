@@ -16,7 +16,7 @@ async def test_create_customer(manager_client):
 
     response = await manager_client.post('/customers', json=customer_data)
 
-    assert response.status_code == 200
+    assert response.status_code == 201
     data = response.json()
     assert data["email"] == customer_data["email"]
     assert data["name"] == customer_data["name"]
