@@ -13,6 +13,24 @@ A modern, asynchronous, and lightweight Customer Relationship Management (CRM) s
 - **Testing & Quality:** `pytest`, `pytest-asyncio`, `httpx`, `aiosqlite` (in-memory), `ruff`
 - **Infrastructure:** Docker (multi-stage build, non-root user), Docker Compose, `uv`
 
+## ⚡ Quick Start (Docker)
+
+1. Copy the environment template and adjust values if needed:
+
+```bash
+cp .env.example .env
+```
+
+2. Build and start the stack (PostgreSQL -> Alembic migrations -> FastAPI):
+
+```bash
+docker compose up --build -d
+```
+
+3. Open interactive API documentation:
+   - **Swagger UI:** [http://localhost:8000/docs](http://localhost:8000/docs)
+   - **ReDoc:** [http://localhost:8000/redoc](http://localhost:8000/redoc)
+   
 ## 📄 Pagination & Filtering
 
 All list endpoints (`/customers`, `/users`, `/deals`) support offset pagination and flexible filtering. Filters are applied **before** pagination, so `total` always reflects the filtered dataset.
