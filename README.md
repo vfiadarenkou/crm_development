@@ -30,7 +30,35 @@ docker compose up --build -d
 3. Open interactive API documentation:
    - **Swagger UI:** [http://localhost:8000/docs](http://localhost:8000/docs)
    - **ReDoc:** [http://localhost:8000/redoc](http://localhost:8000/redoc)
-   
+
+## 💻 Local Development & Testing
+
+Install dependencies using `uv`:
+
+```bash
+uv sync
+```
+
+Apply database migrations:
+
+```bash
+uv run alembic upgrade head
+```
+
+Run the test suite (isolated in-memory SQLite with foreign key enforcement):
+
+```bash
+make test
+# or: uv run pytest
+```
+
+Run linter checks:
+
+```bash
+make lint
+# or: uv run ruff check .
+```
+
 ## 📄 Pagination & Filtering
 
 All list endpoints (`/customers`, `/users`, `/deals`) support offset pagination and flexible filtering. Filters are applied **before** pagination, so `total` always reflects the filtered dataset.
