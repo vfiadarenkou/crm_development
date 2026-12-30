@@ -59,6 +59,16 @@ make lint
 # or: uv run ruff check .
 ```
 
+## 🔧 Environment Variables
+
+| Variable | Description | Example |
+| :--- | :--- | :--- |
+| `POSTGRES_USER` | PostgreSQL username | `postgres` |
+| `POSTGRES_PASSWORD` | PostgreSQL password | `postgres` |
+| `POSTGRES_DB` | PostgreSQL database name | `crm_db` |
+| `DATABASE_URL` | Async SQLAlchemy connection string | `postgresql+asyncpg://postgres:postgres@localhost:5432/crm_db` |
+| `SECRET_KEY` | Secret key for signing JWT tokens | `change_me_in_production` |
+
 ## 📄 Pagination & Filtering
 
 All list endpoints (`/customers`, `/users`, `/deals`) support offset pagination and flexible filtering. Filters are applied **before** pagination, so `total` always reflects the filtered dataset.
