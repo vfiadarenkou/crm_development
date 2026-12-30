@@ -7,10 +7,10 @@ class CustomerModel(Base):
 
     __tablename__ = 'customers'
 
-    id: Mapped[int] = mapped_column(primary_key=True, index=True)
+    id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(nullable=False)
     phone: Mapped[str] = mapped_column(nullable=False, unique=True)
     email: Mapped[str] = mapped_column(nullable=False, unique=True)
-    website: Mapped[str] = mapped_column(nullable=True)
+    website: Mapped[str | None] = mapped_column(nullable=True)
     address: Mapped[str] = mapped_column(nullable=False)
-    # responsible = ... # -> FK users
+

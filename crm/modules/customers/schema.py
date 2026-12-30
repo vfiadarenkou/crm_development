@@ -1,7 +1,5 @@
 from pydantic import BaseModel, ConfigDict, EmailStr
 
-from crm.modules.customers.models import CustomerModel
-
 
 class CustomerBase(BaseModel):
     name : str
@@ -34,17 +32,3 @@ class CustomerFilter(BaseModel):
     email: str | None = None
     website: str | None = None
     address: str | None = None
-
-    def apply_filters(self, query):
-        conditions = {
-            CustomerModel.name: self.name,
-            CustomerModel.phone: self.phone,
-            CustomerModel.email: self.email,
-            CustomerModel.website: self.website,
-            CustomerModel.address: self.address,
-        }
-
-        for field, value in conditions.items():
-            if value is not None:
-                query = query.where(field.ilike(f"%{value}%"))
-        return query

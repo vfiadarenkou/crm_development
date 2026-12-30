@@ -16,7 +16,7 @@ async def test_create_customer(manager_client):
 
     response = await manager_client.post('/customers', json=customer_data)
 
-    assert response.status_code == 200
+    assert response.status_code == 201
     data = response.json()
     assert data["email"] == customer_data["email"]
     assert data["name"] == customer_data["name"]
@@ -88,7 +88,7 @@ async def test_delete_customer(db_session: AsyncSession, manager_client, test_cu
 
     response = await manager_client.delete(f'/customers/{customer_id}')
 
-    assert response.status_code in (200, 204)
+    assert response.status_code == 204
 
     deleted_customer = await crud.get_customer(db=db_session, customer_id=customer_id)
     assert deleted_customer is None

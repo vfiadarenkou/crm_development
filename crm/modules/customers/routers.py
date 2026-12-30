@@ -12,7 +12,7 @@ from .schema import CustomerCreate, CustomerRead, CustomerUpdate
 router = APIRouter(prefix='/customers', tags=["Customers"])
 
 
-@router.post('', dependencies=[Depends(admin_manager_permission)])
+@router.post('', dependencies=[Depends(admin_manager_permission)], response_model=CustomerRead, status_code=status.HTTP_201_CREATED)
 async def create_customer(new_customer_data: CustomerCreate, db: AsyncSession = Depends(get_db)):
     new_customer = await crud.create_customer(db=db, new_customer_data=new_customer_data)
     return new_customer
@@ -33,7 +33,7 @@ async def get_customers(
     }
 
 
-@router.get('/{customer_id}', dependencies=[Depends(admin_manager_user_permission)])
+@router.get('/{customer_id}', response_model=CustomerRead, dependencies=[Depends(admin_manager_user_permission)])
 async def get_customer(customer_id: int, db: AsyncSession = Depends(get_db)):
     customer = await crud.get_customer(db=db, customer_id=customer_id)
 
@@ -45,7 +45,7 @@ async def get_customer(customer_id: int, db: AsyncSession = Depends(get_db)):
         )
 
 
-@router.patch('/{customer_id}', dependencies=[Depends(admin_manager_permission)])
+@router.patch('/{customer_id}', response_model=CustomerRead, dependencies=[Depends(admin_manager_permission)])
 async def update_customer(new_customer_data: CustomerUpdate, customer_id: int, db: AsyncSession = Depends(get_db)):
     updated_customer = await crud.update_customer(db=db, new_customer_data=new_customer_data, customer_id=customer_id)
 
@@ -57,14 +57,12 @@ async def update_customer(new_customer_data: CustomerUpdate, customer_id: int, d
         )
 
 
-@router.delete('/{customer_id}', dependencies=[Depends(admin_manager_permission)])
+@router.delete('/{customer_id}', dependencies=[Depends(admin_manager_permission)], status_code=status.HTTP_204_NO_CONTENT)
 async def delete_customer(customer_id: int, db: AsyncSession = Depends(get_db)):
     customer = await crud.get_customer(customer_id=customer_id, db=db)
 
-    if customer:
-        await crud.delete_customer(customer_id=customer_id, db=db)
-        return
-    else:
+    if not customer:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND, detail="Customer not found"
         )
+    await crud.delete_customer(customer_id=customer_id, db=db)

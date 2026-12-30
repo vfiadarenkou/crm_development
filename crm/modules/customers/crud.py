@@ -1,4 +1,4 @@
-from sqlalchemy import func, select
+from sqlalchemy import Select, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from crm.common.pagination import PaginationParams
@@ -26,7 +26,7 @@ async def get_customers(
         filters: CustomerFilter
         ) -> tuple[list[CustomerModel], int]:
 
-    query = filters.apply_filters(select(CustomerModel))
+    query = _apply_filters(select(CustomerModel), filters)
 
     count_query = select(func.count()).select_from(query.subquery())
     total = await db.scalar(count_query) or 0
@@ -60,3 +60,19 @@ async def delete_customer(db: AsyncSession, customer_id: int) -> None:
     customer = await db.execute(select(CustomerModel).filter(CustomerModel.id == customer_id))
     await db.delete(customer.scalars().first())
     await db.commit()
+
+
+def _apply_filters(query: Select, filter :CustomerFilter) -> Select:
+
+    conditions = {
+        CustomerModel.name: filter.name,
+        CustomerModel.phone: filter.phone,
+        CustomerModel.email: filter.email,
+        CustomerModel.website: filter.website,
+        CustomerModel.address: filter.address,
+    }
+
+    for field, value in conditions.items():
+        if value is not None:
+            query = query.where(field.ilike(f"%{value}%"))
+    return query
