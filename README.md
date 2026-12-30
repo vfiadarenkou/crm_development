@@ -4,14 +4,14 @@ A modern, asynchronous, and lightweight Customer Relationship Management (CRM) s
 
 ## 🛠 Tech Stack
 
-- **Backend Framework:** [FastAPI](https://fastapi.tiangolo.com/) (Asynchronous, blazing fast, auto-generated documentation)
-- **Database:** PostgreSQL
-- **ORM:** SQLAlchemy 2.0 (Using the asynchronous `asyncpg` driver)
-- **Database Migrations:** Alembic
-- **Data Validation:** Pydantic V2
-- **Authentication & Security:** JWT (JSON Web Tokens), OAuth2, Bcrypt hashing
-- **Testing:** Pytest, HTTPX, aiosqlite (isolated in-memory DB for tests)
-- **Package Manager:** [uv](https://github.com/astral-sh/uv)
+- **Language:** Python 3.13
+- **Framework:** [FastAPI](https://fastapi.tiangolo.com/)
+- **Database:** PostgreSQL 16
+- **ORM & Migrations:** SQLAlchemy 2.0 (Async, `asyncpg`), Alembic
+- **Validation:** Pydantic v2
+- **Auth & Security:** OAuth2 Password Bearer, JWT (`PyJWT`), `bcrypt`
+- **Testing & Quality:** `pytest`, `pytest-asyncio`, `httpx`, `aiosqlite` (in-memory), `ruff`
+- **Infrastructure:** Docker (multi-stage build, non-root user), Docker Compose, `uv`
 
 ## 📄 Pagination & Filtering
 
