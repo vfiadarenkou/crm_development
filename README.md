@@ -69,6 +69,20 @@ make lint
 | `DATABASE_URL` | Async SQLAlchemy connection string | `postgresql+asyncpg://postgres:postgres@localhost:5432/crm_db` |
 | `SECRET_KEY` | Secret key for signing JWT tokens | `change_me_in_production` |
 
+## 📌 API Endpoints Overview
+
+| Resource | Method | Endpoint | Access |
+| :--- | :--- | :--- | :--- |
+| **Auth** | `POST` | `/login` | Public (OAuth2 token) |
+| **Users** | `POST` | `/users` | Public (registration) |
+| **Users** | `GET` | `/users`, `/users/{user_id}` | Admin, Manager, User |
+| **Users** | `PATCH`, `DELETE` | `/users/{user_id}` | Account Owner or Admin |
+| **Users** | `PATCH` | `/users/{user_id}/role` | Admin only |
+| **Customers** | `GET` | `/customers`, `/customers/{customer_id}` | Admin, Manager, User |
+| **Customers** | `POST`, `PATCH`, `DELETE` | `/customers`, `/customers/{customer_id}` | Admin, Manager |
+| **Deals** | `GET` | `/deals`, `/deals/{deal_id}` | Admin, Manager, User |
+| **Deals** | `POST`, `PATCH`, `DELETE` | `/deals`, `/deals/{deal_id}` | Admin, Manager |
+
 ## 📄 Pagination & Filtering
 
 All list endpoints (`/customers`, `/users`, `/deals`) support offset pagination and flexible filtering. Filters are applied **before** pagination, so `total` always reflects the filtered dataset.
