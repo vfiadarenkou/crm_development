@@ -36,7 +36,6 @@ The project follows a modular architecture where each business domain is isolate
 ├── main.py                  # FastAPI application entry point
 ├── Makefile                 # Shortcut commands for testing and running
 ├── pyproject.toml           # Project metadata and dependencies
-├── seed_*.sql               # SQL seed scripts for initial database data
 └── uv.lock                  # Locked dependency versions (uv)
 ```
 
