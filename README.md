@@ -4,14 +4,84 @@ A modern, asynchronous, and lightweight Customer Relationship Management (CRM) s
 
 ## 🛠 Tech Stack
 
-- **Backend Framework:** [FastAPI](https://fastapi.tiangolo.com/) (Asynchronous, blazing fast, auto-generated documentation)
-- **Database:** PostgreSQL
-- **ORM:** SQLAlchemy 2.0 (Using the asynchronous `asyncpg` driver)
-- **Database Migrations:** Alembic
-- **Data Validation:** Pydantic V2
-- **Authentication & Security:** JWT (JSON Web Tokens), OAuth2, Bcrypt hashing
-- **Testing:** Pytest, HTTPX, aiosqlite (isolated in-memory DB for tests)
-- **Package Manager:** [uv](https://github.com/astral-sh/uv)
+- **Language:** Python 3.13
+- **Framework:** [FastAPI](https://fastapi.tiangolo.com/)
+- **Database:** PostgreSQL 16
+- **ORM & Migrations:** SQLAlchemy 2.0 (Async, `asyncpg`), Alembic
+- **Validation:** Pydantic v2
+- **Auth & Security:** OAuth2 Password Bearer, JWT (`PyJWT`), `bcrypt`
+- **Testing & Quality:** `pytest`, `pytest-asyncio`, `httpx`, `aiosqlite` (in-memory), `ruff`
+- **Infrastructure:** Docker (multi-stage build, non-root user), Docker Compose, `uv`
+
+## ⚡ Quick Start (Docker)
+
+1. Copy the environment template and adjust values if needed:
+
+```bash
+cp .env.example .env
+```
+
+2. Build and start the stack (PostgreSQL -> Alembic migrations -> FastAPI):
+
+```bash
+docker compose up --build -d
+```
+
+3. Open interactive API documentation:
+   - **Swagger UI:** [http://localhost:8000/docs](http://localhost:8000/docs)
+   - **ReDoc:** [http://localhost:8000/redoc](http://localhost:8000/redoc)
+
+## 💻 Local Development & Testing
+
+Install dependencies using `uv`:
+
+```bash
+uv sync
+```
+
+Apply database migrations:
+
+```bash
+uv run alembic upgrade head
+```
+
+Run the test suite (isolated in-memory SQLite with foreign key enforcement):
+
+```bash
+make test
+# or: uv run pytest
+```
+
+Run linter checks:
+
+```bash
+make lint
+# or: uv run ruff check .
+```
+
+## 🔧 Environment Variables
+
+| Variable | Description | Example |
+| :--- | :--- | :--- |
+| `POSTGRES_USER` | PostgreSQL username | `postgres` |
+| `POSTGRES_PASSWORD` | PostgreSQL password | `postgres` |
+| `POSTGRES_DB` | PostgreSQL database name | `crm_db` |
+| `DATABASE_URL` | Async SQLAlchemy connection string | `postgresql+asyncpg://postgres:postgres@localhost:5432/crm_db` |
+| `SECRET_KEY` | Secret key for signing JWT tokens | `change_me_in_production` |
+
+## 📌 API Endpoints Overview
+
+| Resource | Method | Endpoint | Access |
+| :--- | :--- | :--- | :--- |
+| **Auth** | `POST` | `/login` | Public (OAuth2 token) |
+| **Users** | `POST` | `/users` | Public (registration) |
+| **Users** | `GET` | `/users`, `/users/{user_id}` | Admin, Manager, User |
+| **Users** | `PATCH`, `DELETE` | `/users/{user_id}` | Account Owner or Admin |
+| **Users** | `PATCH` | `/users/{user_id}/role` | Admin only |
+| **Customers** | `GET` | `/customers`, `/customers/{customer_id}` | Admin, Manager, User |
+| **Customers** | `POST`, `PATCH`, `DELETE` | `/customers`, `/customers/{customer_id}` | Admin, Manager |
+| **Deals** | `GET` | `/deals`, `/deals/{deal_id}` | Admin, Manager, User |
+| **Deals** | `POST`, `PATCH`, `DELETE` | `/deals`, `/deals/{deal_id}` | Admin, Manager |
 
 ## 📄 Pagination & Filtering
 
@@ -36,7 +106,6 @@ The project follows a modular architecture where each business domain is isolate
 ├── main.py                  # FastAPI application entry point
 ├── Makefile                 # Shortcut commands for testing and running
 ├── pyproject.toml           # Project metadata and dependencies
-├── seed_*.sql               # SQL seed scripts for initial database data
 └── uv.lock                  # Locked dependency versions (uv)
 ```
 
