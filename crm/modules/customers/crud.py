@@ -58,7 +58,12 @@ async def update_customer(db: AsyncSession, customer_id: int, new_customer_data:
     for field, data in updated_customer.items():
         setattr(db_customer, field, data)
 
-    await db.commit()
+    try:
+        await db.commit()
+    except IntegrityError:
+        await db.rollback()
+        raise
+    
     await db.refresh(db_customer)
 
     return db_customer
