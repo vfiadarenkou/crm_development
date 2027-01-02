@@ -1,6 +1,5 @@
-from sqlite3 import IntegrityError
-
 from sqlalchemy import Select, func, select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from crm.common.pagination import PaginationParams
@@ -24,7 +23,7 @@ async def create_customer(db: AsyncSession, new_customer_data: CustomerCreate) -
 
 
 async def get_customer(db: AsyncSession, customer_id: int) -> CustomerModel | None:
-    customer = await db.execute(select(CustomerModel).filter(CustomerModel.id == customer_id))
+    customer = await db.execute(select(CustomerModel).where(CustomerModel.id == customer_id))
     return customer.scalars().first()
 
 
@@ -47,7 +46,7 @@ async def get_customers(
 
 
 async def update_customer(db: AsyncSession, customer_id: int, new_customer_data: CustomerUpdate) -> CustomerModel | None:
-    customer = await db.execute(select(CustomerModel).filter(CustomerModel.id == customer_id))
+    customer = await db.execute(select(CustomerModel).where(CustomerModel.id == customer_id))
     db_customer = customer.scalars().first()
 
     if not db_customer:
