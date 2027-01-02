@@ -7,7 +7,7 @@ from crm.core.database import get_db
 from crm.core.permissions import admin_manager_permission, admin_manager_user_permission
 from crm.modules.customers import crud
 
-from .schema import CustomerCreate, CustomerRead, CustomerUpdate, CustomerFilter
+from .schema import CustomerCreate, CustomerFilter, CustomerRead, CustomerUpdate
 
 router = APIRouter(prefix='/customers', tags=["Customers"])
 
