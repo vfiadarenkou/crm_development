@@ -1,5 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.exc import IntegrityError
 
 from crm.common.pagination import PaginationParams, PaginationResponse
 from crm.core.database import get_db
@@ -14,7 +15,12 @@ router = APIRouter(prefix='/customers', tags=["Customers"])
 
 @router.post('', dependencies=[Depends(admin_manager_permission)], response_model=CustomerRead, status_code=status.HTTP_201_CREATED)
 async def create_customer(new_customer_data: CustomerCreate, db: AsyncSession = Depends(get_db)):
-    new_customer = await crud.create_customer(db=db, new_customer_data=new_customer_data)
+    try:
+        new_customer = await crud.create_customer(db=db, new_customer_data=new_customer_data)
+    except IntegrityError:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT, detail="Customer already exists"
+        ) 
     return new_customer
 
 
