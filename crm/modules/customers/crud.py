@@ -1,3 +1,5 @@
+from sqlite3 import IntegrityError
+
 from sqlalchemy import Select, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -10,7 +12,13 @@ from .schema import CustomerCreate, CustomerFilter, CustomerUpdate
 async def create_customer(db: AsyncSession, new_customer_data: CustomerCreate) -> CustomerModel | None:
     db_new_customer = CustomerModel(**new_customer_data.model_dump())
     db.add(db_new_customer)
-    await db.commit()
+    
+    try:
+        await db.commit()
+    except IntegrityError:
+        await db.rollback()
+        raise
+
     await db.refresh(db_new_customer)
     return db_new_customer
 
