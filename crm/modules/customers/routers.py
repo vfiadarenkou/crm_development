@@ -19,8 +19,8 @@ async def create_customer(new_customer_data: CustomerCreate, db: AsyncSession = 
         new_customer = await crud.create_customer(db=db, new_customer_data=new_customer_data)
     except IntegrityError:
         raise HTTPException(
-            status_code=status.HTTP_409_CONFLICT, detail="Customer already exists"
-        ) 
+            status_code=status.HTTP_409_CONFLICT, detail="Customer with this email or phone already exists"
+        ) from None
     return new_customer
 
 
@@ -59,8 +59,8 @@ async def update_customer(new_customer_data: CustomerUpdate, customer_id: int, d
 
     except IntegrityError:
         raise HTTPException(
-            status_code=status.HTTP_409_CONFLICT, detail="Customer already exists"
-        )
+            status_code=status.HTTP_409_CONFLICT, detail="Customer with this email or phone already exists"
+        ) from None
 
     if updated_customer:
         return updated_customer
