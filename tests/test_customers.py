@@ -92,3 +92,16 @@ async def test_delete_customer(db_session: AsyncSession, manager_client, test_cu
 
     deleted_customer = await crud.get_customer(db=db_session, customer_id=customer_id)
     assert deleted_customer is None
+
+
+@pytest.mark.asyncio
+async def test_update_customer_null_required_fields(manager_client, test_customer):
+    customer_id = test_customer.id
+
+    update_data = {
+        'name': None,
+    }
+
+    response = await manager_client.patch(f'/customers/{customer_id}', json=update_data)
+
+    assert response.status_code == 422
