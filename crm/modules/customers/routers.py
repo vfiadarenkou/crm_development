@@ -78,4 +78,10 @@ async def delete_customer(customer_id: int, db: AsyncSession = Depends(get_db)):
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND, detail="Customer not found"
         )
-    await crud.delete_customer(customer=customer, db=db)
+    try:
+        await crud.delete_customer(customer=customer, db=db)
+    except IntegrityError:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT, detail="Customer has associated deals and cannot be deleted"
+        ) from None
+
