@@ -1,5 +1,6 @@
-from pydantic import BaseModel, ConfigDict, EmailStr, field_validator
 from typing import Any
+
+from pydantic import BaseModel, ConfigDict, EmailStr, field_validator
 
 
 class CustomerBase(BaseModel):

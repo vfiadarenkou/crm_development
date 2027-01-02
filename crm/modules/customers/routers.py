@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException, status
-from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.exc import IntegrityError
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from crm.common.pagination import PaginationParams, PaginationResponse
 from crm.core.database import get_db
@@ -53,7 +53,7 @@ async def get_customer(customer_id: int, db: AsyncSession = Depends(get_db)):
 
 @router.patch('/{customer_id}', response_model=CustomerRead, dependencies=[Depends(admin_manager_permission)])
 async def update_customer(new_customer_data: CustomerUpdate, customer_id: int, db: AsyncSession = Depends(get_db)):
-    
+
     try:
         updated_customer = await crud.update_customer(db=db, new_customer_data=new_customer_data, customer_id=customer_id)
 
