@@ -63,15 +63,14 @@ async def update_customer(db: AsyncSession, customer_id: int, new_customer_data:
     except IntegrityError:
         await db.rollback()
         raise
-    
+
     await db.refresh(db_customer)
 
     return db_customer
 
 
-async def delete_customer(db: AsyncSession, customer_id: int) -> None:
-    customer = await db.execute(select(CustomerModel).filter(CustomerModel.id == customer_id))
-    await db.delete(customer.scalars().first())
+async def delete_customer(customer: CustomerModel, db: AsyncSession) -> None:
+    await db.delete(customer)
     await db.commit()
 
 
