@@ -9,10 +9,10 @@ from .models import CustomerModel
 from .schema import CustomerCreate, CustomerFilter, CustomerUpdate
 
 
-async def create_customer(db: AsyncSession, new_customer_data: CustomerCreate) -> CustomerModel | None:
+async def create_customer(db: AsyncSession, new_customer_data: CustomerCreate) -> CustomerModel:
     db_new_customer = CustomerModel(**new_customer_data.model_dump())
     db.add(db_new_customer)
-    
+
     try:
         await db.commit()
     except IntegrityError:
@@ -71,10 +71,14 @@ async def update_customer(db: AsyncSession, customer_id: int, new_customer_data:
 
 async def delete_customer(customer: CustomerModel, db: AsyncSession) -> None:
     await db.delete(customer)
-    await db.commit()
+    try:
+        await db.commit()
+    except IntegrityError:
+        await db.rollback()
+        raise
 
 
-def _apply_filters(query: Select, filter :CustomerFilter) -> Select:
+def _apply_filters(query: Select, filter: CustomerFilter) -> Select:
 
     conditions = {
         CustomerModel.name: filter.name,
