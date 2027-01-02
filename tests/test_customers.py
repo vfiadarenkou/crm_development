@@ -125,3 +125,18 @@ async def test_update_customer_null_optional_fields(manager_client, test_custome
     
     assert data["website"] is None
     assert data["name"] == test_customer.name
+
+
+@pytest.mark.asyncio
+async def test_create_customer_duplicate_conflict(manager_client, test_customer):
+    duplicate_data = {
+        "name": "Another Company LLC",
+        "phone": "+1-555-999-0000",
+        "email": test_customer.email,
+        "website": "https://another.example.com",
+        "address": "42 Second St",
+    }
+
+    response = await manager_client.post("/customers", json=duplicate_data)
+
+    assert response.status_code == 409
