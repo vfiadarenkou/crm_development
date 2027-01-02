@@ -6,9 +6,8 @@ from crm.common.pagination import PaginationParams, PaginationResponse
 from crm.core.database import get_db
 from crm.core.permissions import admin_manager_permission, admin_manager_user_permission
 from crm.modules.customers import crud
-from crm.modules.customers.schema import CustomerFilter
 
-from .schema import CustomerCreate, CustomerRead, CustomerUpdate
+from .schema import CustomerCreate, CustomerRead, CustomerUpdate, CustomerFilter
 
 router = APIRouter(prefix='/customers', tags=["Customers"])
 
