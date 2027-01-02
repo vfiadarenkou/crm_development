@@ -105,3 +105,23 @@ async def test_update_customer_null_required_fields(manager_client, test_custome
     response = await manager_client.patch(f'/customers/{customer_id}', json=update_data)
 
     assert response.status_code == 422
+
+
+
+@pytest.mark.asyncio
+async def test_update_customer_null_optional_fields(manager_client, test_customer):
+
+    assert test_customer.website is not None
+    
+    customer_id = test_customer.id
+
+    update_data = {
+        'website': None,
+    }
+
+    response = await manager_client.patch(f'/customers/{customer_id}', json=update_data)
+    assert response.status_code == 200
+    data = response.json()
+    
+    assert data["website"] is None
+    assert data["name"] == test_customer.name
