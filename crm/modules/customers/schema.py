@@ -1,4 +1,5 @@
-from pydantic import BaseModel, ConfigDict, EmailStr
+from pydantic import BaseModel, ConfigDict, EmailStr, field_validator
+from typing import Any
 
 
 class CustomerBase(BaseModel):
@@ -24,6 +25,13 @@ class CustomerUpdate(BaseModel):
     email : EmailStr | None = None
     website : str | None = None
     address : str | None = None
+
+    @field_validator("name", "phone", "email", "address")
+    @classmethod
+    def prevent_explicit_null(cls, v: Any) -> Any:
+        if v is None:
+            raise ValueError("Field cannot be null")
+        return v
 
 
 class CustomerFilter(BaseModel):
