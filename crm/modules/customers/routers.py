@@ -78,4 +78,4 @@ async def delete_customer(customer_id: int, db: AsyncSession = Depends(get_db)):
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND, detail="Customer not found"
         )
-    await crud.delete_customer(customer_id=customer_id, db=db)
+    await crud.delete_customer(customer=customer, db=db)
