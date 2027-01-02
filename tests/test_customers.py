@@ -140,3 +140,14 @@ async def test_create_customer_duplicate_conflict(manager_client, test_customer)
     response = await manager_client.post("/customers", json=duplicate_data)
 
     assert response.status_code == 409
+
+
+@pytest.mark.asyncio
+async def test_delete_customer_with_deal_conflict(
+    manager_client, test_customer, test_deal
+):
+    assert test_deal.customer_id == test_customer.id
+
+    response = await manager_client.delete(f"/customers/{test_customer.id}")
+
+    assert response.status_code == 409
