@@ -53,7 +53,14 @@ async def get_customer(customer_id: int, db: AsyncSession = Depends(get_db)):
 
 @router.patch('/{customer_id}', response_model=CustomerRead, dependencies=[Depends(admin_manager_permission)])
 async def update_customer(new_customer_data: CustomerUpdate, customer_id: int, db: AsyncSession = Depends(get_db)):
-    updated_customer = await crud.update_customer(db=db, new_customer_data=new_customer_data, customer_id=customer_id)
+    
+    try:
+        updated_customer = await crud.update_customer(db=db, new_customer_data=new_customer_data, customer_id=customer_id)
+
+    except IntegrityError:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT, detail="Customer already exists"
+        )
 
     if updated_customer:
         return updated_customer
